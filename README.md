@@ -70,6 +70,7 @@ Secret key, `service_role`, пароль базы и другие секреты
 - [Руководство пользователя](https://ygadalov.github.io/finanalyst/FinAnalyst_UserManual.html)
 - [Безопасность и обработка данных](https://ygadalov.github.io/finanalyst/FinAnalyst_SecurityBrief.html)
 - [FinAnalyst Admin — автономное приложение](https://ygadalov.github.io/finanalyst/FinAnalyst_Admin.html)
+- [Схема базы данных FinAnalyst Admin](supabase/SCHEMA.md)
 
 ## Области применения
 
