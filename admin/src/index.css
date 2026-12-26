@@ -1,0 +1,41 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #292b25;
+  background: #f5f4ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --background: 48 24% 95%;
+  --foreground: 70 6% 16%;
+  --border: 60 5% 76%;
+  --input: 60 5% 76%;
+  --ring: 75 15% 36%;
+  --primary: 80 10% 19%;
+  --primary-foreground: 60 24% 95%;
+  --radius: 0.375rem;
+}
+
+* { box-sizing: border-box; }
+html { background: #f5f4ef; overflow-x: clip; }
+body { margin: 0; min-width: 320px; min-height: 100dvh; overflow-x: clip; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { touch-action: manipulation; }
+::selection { background: #c5c7b2; color: #171914; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #ecece5; }
+::-webkit-scrollbar-thumb { background: #a9aa9f; border: 2px solid #ecece5; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #7c7f70; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
