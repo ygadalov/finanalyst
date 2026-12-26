@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "build:release": "npm run build && node scripts/build-release.mjs",
+    "build": "tsc -b && vite build && node scripts/build-release.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

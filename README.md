@@ -19,17 +19,11 @@ npm ci
 npm run dev
 ```
 
-Проверка production-сборки:
+Production-сборка и обновление автономного `FinAnalyst_Admin.html` в корне репозитория:
 
 ```bash
 npm run lint
 npm run build
-```
-
-Обновление автономного `FinAnalyst_Admin.html` в корне репозитория:
-
-```bash
-npm run build:release
 ```
 
 Подключение к Supabase выполняется через Project URL и Publishable key в `admin/src/lib/supabase.ts`. Доступ пользователей ограничивается Supabase Authentication и RLS. Secret key, `service_role`, пароль базы и другие секреты не должны попадать в репозиторий.

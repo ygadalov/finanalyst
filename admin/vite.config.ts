@@ -12,6 +12,7 @@ export default defineConfig({
     cssCodeSplit: false,
     assetsInlineLimit: 100000000,
     rollupOptions: {
+      input: path.resolve(__dirname, 'FinAnalyst_Admin.html'),
       output: { inlineDynamicImports: true },
     },
   },
