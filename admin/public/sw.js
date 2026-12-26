@@ -16,6 +16,9 @@ self.addEventListener('fetch', (event) => {
   const request = event.request
   if (request.method !== 'GET' || request.mode !== 'navigate') return
 
+  const adminPage = new URL('./FinAnalyst_Admin.html', self.location.href).pathname
+  if (new URL(request.url).pathname !== adminPage) return
+
   event.respondWith(
     fetch(request)
       .then((response) => {

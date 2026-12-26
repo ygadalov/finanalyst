@@ -51,11 +51,15 @@
         -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;}
     .hero .sub{font-size:clamp(17px,2.3vw,21px); color:#94a3b8; max-width:760px; margin-top:clamp(20px,2.6vw,28px); line-height:1.5;}
     .hero .pills{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px;}
+    .hero .actions{display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:24px;}
+    .hero .actions .cta{margin-top:0;}
     .hero .cta{display:inline-flex; align-items:center; gap:9px; margin-top:24px;
         font-size:15px; font-weight:700; color:#fff; background:var(--primary);
         padding:13px 22px; border-radius:12px; white-space:nowrap;
         box-shadow:0 8px 24px rgba(37,99,235,.35); transition:background .15s ease, transform .15s ease, box-shadow .15s ease;}
     .hero .cta:hover{background:var(--primary-dark); transform:translateY(-2px); box-shadow:0 12px 30px rgba(37,99,235,.45);}
+    .hero .cta-admin{color:#e2e8f0; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.24); box-shadow:none;}
+    .hero .cta-admin:hover{background:rgba(255,255,255,.14); box-shadow:none;}
     .hero .cta svg{width:16px; height:16px;}
     .pill{font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; color:#a9b6cc;
         background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:999px;
@@ -174,8 +178,12 @@
         </div>
         <h1>Оценка финансового здоровья компании <em>за один клик</em></h1>
         <p class="sub">Браузерный инструмент анализа бухгалтерской отчётности: финансовые коэффициенты, интегральный балл FARM‑Score, автоматические рекомендации и сценарное моделирование.</p>
-        <a class="cta" href="FinAnalyst_v3.7.7.html">Открыть приложение
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        <div class="actions">
+            <a class="cta" href="FinAnalyst_v3.7.7.html">Открыть приложение
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+            <a class="cta cta-admin" href="FinAnalyst_Admin.html">Открыть FinAnalyst Admin
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </div>
         <div class="pills">
             <span class="pill">Версия приложения <b>v3.7.7</b></span>
             <span class="pill">Модель <b>FARM‑Score v3.9</b></span>
