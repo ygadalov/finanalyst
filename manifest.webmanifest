@@ -1,0 +1,14 @@
+{
+  "name": "FinAnalyst — реестр РСБУ",
+  "short_name": "FinAnalyst",
+  "description": "Учёт отчётности, исходных XLSX и версий показателей",
+  "theme_color": "#171914",
+  "background_color": "#f5f4ef",
+  "display": "standalone",
+  "id": "./FinAnalyst_Admin.html",
+  "start_url": "./FinAnalyst_Admin.html",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
