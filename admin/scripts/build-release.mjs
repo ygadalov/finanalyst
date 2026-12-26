@@ -13,10 +13,3 @@ if (!existsSync(source)) {
 const target = path.resolve(adminRoot, '..', releaseName)
 copyFileSync(source, target)
 console.log(`Автономная версия сохранена: ${target}`)
-
-for (const file of ['manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png']) {
-  const resource = path.join(adminRoot, 'dist', file)
-  if (!existsSync(resource)) throw new Error(`Не найден ресурс автономной версии: dist/${file}`)
-  copyFileSync(resource, path.resolve(adminRoot, '..', file))
-}
-console.log('Manifest, service worker и иконки скопированы в корень репозитория.')
