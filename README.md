@@ -30,7 +30,7 @@ FinAnalyst можно использовать полностью локальн
 
 Все расчёты выполняются локально в браузере. Загруженная отчётность не отправляется на сервер, поэтому приложение подходит для работы с конфиденциальными данными.
 
-Подробнее о продукте и методике — в [презентации FinAnalyst](FinAnalyst_Presentation.html).
+Подробнее о продукте и методике — в [презентации FinAnalyst](https://ygadalov.github.io/finanalyst/FinAnalyst_Presentation.html).
 
 ## FinAnalyst Admin
 
@@ -64,12 +64,12 @@ Secret key, `service_role`, пароль базы и другие секреты
 
 ## Материалы проекта
 
-- [Веб-страница проекта](index.html)
-- [FinAnalyst — автономное приложение](FinAnalyst_v3.7.7.html)
-- [Презентация FinAnalyst](FinAnalyst_Presentation.html)
-- [Руководство пользователя](FinAnalyst_UserManual.html)
-- [Безопасность и обработка данных](FinAnalyst_SecurityBrief.html)
-- [FinAnalyst Admin — автономное приложение](FinAnalyst_Admin.html)
+- [Веб-страница проекта](https://ygadalov.github.io/finanalyst/)
+- [FinAnalyst — автономное приложение](https://ygadalov.github.io/finanalyst/FinAnalyst_v3.7.7.html)
+- [Презентация FinAnalyst](https://ygadalov.github.io/finanalyst/FinAnalyst_Presentation.html)
+- [Руководство пользователя](https://ygadalov.github.io/finanalyst/FinAnalyst_UserManual.html)
+- [Безопасность и обработка данных](https://ygadalov.github.io/finanalyst/FinAnalyst_SecurityBrief.html)
+- [FinAnalyst Admin — автономное приложение](https://ygadalov.github.io/finanalyst/FinAnalyst_Admin.html)
 
 ## Области применения
 
