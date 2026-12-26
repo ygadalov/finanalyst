@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { BookOpen, Building2, Calculator, Database, FileSpreadsheet, FileUp, LogOut, Menu, Network, ShieldCheck, X } from 'lucide-react'
+import { BookOpen, Building2, Calculator, Database, FileSpreadsheet, FileUp, LogOut, Menu, ShieldCheck, X } from 'lucide-react'
 import { Toaster } from 'sonner'
 import { supabase } from './lib/supabase'
 import Login from './components/Login'
@@ -11,6 +11,7 @@ import Documents from './components/Documents'
 import Mappings from './components/Mappings'
 import ImportBfo from './components/ImportBfo'
 import { Loading } from './components/Ui'
+import AdminLogo from './components/AdminLogo'
 
 const tabs = [
   { id: 'registry', label: 'Реестр', icon: Building2, description: 'Компании и периоды' },
@@ -91,8 +92,8 @@ export default function App() {
       >
         <div className="flex min-h-[73px] items-center justify-between border-b border-[#3a3d34] px-5 py-3">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center border border-[#6b705f]"><Network size={18} /></span>
-            <div><div className="font-semibold tracking-tight">FinAnalyst</div><div className="mt-0.5 text-xs text-[#a9ac9e]">Реестр РСБУ</div></div>
+            <AdminLogo size={36} className="shrink-0" />
+            <div><div className="font-semibold tracking-tight">FinAnalyst Admin</div><div className="mt-0.5 text-xs text-[#a9ac9e]">База данных РСБУ</div></div>
           </div>
           <button type="button" className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[#55594c] text-[#e4e5dc] transition hover:bg-[#292c24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5c7b2] lg:hidden" aria-label="Закрыть меню" onClick={closeMobileMenu}><X size={19} /></button>
         </div>
