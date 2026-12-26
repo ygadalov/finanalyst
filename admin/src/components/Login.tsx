@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowRight } from 'lucide-react'
 import AdminLogo from './AdminLogo'
+import BrandSignature from './BrandSignature'
 import { toast } from 'sonner'
 import { errorText, supabase } from '../lib/supabase'
 import { Field, inputClass, primaryButtonClass } from './Ui'
@@ -21,13 +22,13 @@ export default function Login() {
   return (
     <main className="grid min-h-dvh bg-[#f5f4ef] lg:grid-cols-[minmax(320px,0.85fr)_minmax(500px,1.15fr)]">
       <section className="flex flex-col justify-between bg-[#171914] p-7 text-[#f4f3ed] sm:p-10">
-        <div className="flex items-center gap-3"><AdminLogo size={40} className="shrink-0" /><span className="font-semibold tracking-tight">FinAnalyst Admin</span></div>
+        <div className="flex items-center gap-3"><AdminLogo size={40} className="shrink-0" /><div><div className="font-semibold tracking-tight">FinAnalyst Admin</div><div className="mt-0.5 text-xs text-[#b7b9ac]">База данных РСБУ</div></div></div>
         <div className="py-14">
           <p className="mb-4 text-sm text-[#b7b9ac]">База данных бухгалтерской отчётности РСБУ</p>
           <h1 className="max-w-md text-4xl font-medium leading-[1.08] tracking-[-0.035em] sm:text-5xl">Данные, источник и каждая версия.</h1>
           <p className="mt-6 max-w-md text-base leading-7 text-[#c7c8be]">Единое рабочее пространство для РСБУ: исходные XLSX, актуальные показатели и история уточнений.</p>
         </div>
-        <p className="text-xs leading-5 text-[#96998b]">Подключено к защищённому проекту Supabase.<br />Доступ только по учётной записи.</p>
+        <div className="flex flex-col gap-4 border-t border-[#3a3d34] pt-5 text-[#96998b] sm:flex-row sm:items-end sm:justify-between"><p className="text-xs leading-5">Подключено к защищённому проекту Supabase.<br />Доступ только по учётной записи.</p><BrandSignature /></div>
       </section>
       <section className="flex items-center justify-center p-6 sm:p-12">
         <form onSubmit={submit} className="w-full max-w-md">

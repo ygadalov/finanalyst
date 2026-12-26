@@ -12,6 +12,7 @@ import Mappings from './components/Mappings'
 import ImportBfo from './components/ImportBfo'
 import { Loading } from './components/Ui'
 import AdminLogo from './components/AdminLogo'
+import BrandSignature from './components/BrandSignature'
 
 const tabs = [
   { id: 'registry', label: 'Реестр', icon: Building2, description: 'Компании и периоды' },
@@ -106,6 +107,7 @@ export default function App() {
         <div className="border-t border-[#3a3d34] p-5">
           <p className="truncate text-xs text-[#a9ac9e]" title={session.user.email}>{session.user.email}</p>
           <button type="button" className="mt-3 flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-md px-3 text-sm text-[#d4d5cd] transition hover:bg-[#292c24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5c7b2]" onClick={() => void supabase.auth.signOut()}><LogOut size={16} />Выйти</button>
+          <div className="mt-4 border-t border-[#3a3d34] pt-4 text-right text-[#a9ac9e]"><BrandSignature compact /></div>
         </div>
       </aside>
 
