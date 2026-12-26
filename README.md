@@ -5,8 +5,7 @@
 ## Структура
 
 - `FinAnalyst_v3.7.7.html` — текущая автономная версия основного FinAnalyst.
-- `FinAnalyst_Admin.html` — автономная однофайловая сборка FinAnalyst Admin.
-- `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` — ресурсы установки Admin как приложения; обновляются сборкой.
+- `FinAnalyst_Admin.html` — самодостаточная однофайловая сборка FinAnalyst Admin со встроенной иконкой.
 - `index.html` — веб-страница проекта.
 - `admin/` — исходный код FinAnalyst Admin на React, TypeScript и Vite.
 - `supabase/` — SQL-настройки справочников, семантического слоя и удаления импорта.

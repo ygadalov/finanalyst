@@ -5,12 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#171914" />
     <meta name="description" content="FinAnalyst — реестр РСБУ, исходных XLSX и версий показателей" />
-    <link rel="icon" type="image/png" href="./icon-192.png" />
-    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADv0lEQVR4nO3dQYocVRzA4ZrERQ4QCNkGZil4AW8iEhCXQnYug8vshCxFkJCbeAHB5UDO4qLRhcIw9q/eq3qT71tmoKvn1a//1dPp133z4uXzDa715Og7wNoERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIjki6MO/Onu7qhDP1avbm/nH/Rm8se76GaCmSVNvYSpZ46Z6zwvIPXMNG21JwWknvnmrPmMgNRzlAkrPzwg9Rxr9PqPDUg9ZzD0LHghkURAJAMDcv06j3HnwgQiERCJgEgERCIgEgGRCIjksHckXueHH7+dfMTvvvl+27ZfP/4y53Dv332Yc6C9LBPQ/HQOcfk1F8pomYAu5q/sH3/+PvO4yz1O1ngOtNzj8mqX33GhjNYIiNMSEImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIZKWNhYfslrpsbV5oo9ZkJhDJShPokJ2pk7c2b6tNOxOIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIJKbFy+fD7rpT3d3e93UZXPWZ+WrL7/e9wZf3d7ue4MXJhDJGjtTL9+6feDO1N3nwT3+/oLYeUcsTCASAZEIiERAJAIiERCJgEjWeB3o8Xnz9vW//uXnn3474H5kAprqv9085Edn5hI2zwMTefpspZOy0n1d15u3r//XgHn67MkqA0lAw12dwhINCYhEQGPFKXL+ISSggXY5/SdvSEAkAiIR0Cg7XnrOfBUTEImASAREIiCSNQK6bOhZ65vYPhOLvZ1jfkPlO1P3+n/1M79VaI0JtG3b+3cfDtlYyP0Wm0BHNXTdPtEzv36zl2Um0Ip2ufSc+fq1CWi0ePpPXs8mICIBDXf1FDn/+NlW+YCpx+Hhz6lHpOMDppb3wCyWGDz/MIGOMX9j4aAJJKDPhUsYZyQgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREMnAgAa9AYUrjDsXJhCJgEjGBuQqdgZDz8LwCaShY41e/xmXMA0dZcLKT3oOpKH55qz5vCfRGppp2mpP/StMQ3PMXOeBGwvvZ9vh7g55fB4WEI+DFxJJBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkfwF2pWqUj2+IocAAAAASUVORK5CYII=" />
     <title>FinAnalyst — реестр РСБУ</title>
     <script>
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}))
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.getRegistrations()
+            .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
+            .catch(() => {})
+          if ('caches' in window) caches.delete('finanalyst-pages-v1').catch(() => {})
+        })
       }
     </script>
   </head>
