@@ -5,6 +5,7 @@
 ## Структура
 
 - `FinAnalyst_v3.7.7.html` — текущая автономная версия основного FinAnalyst.
+- `FinAnalyst_Admin.html` — автономная однофайловая сборка FinAnalyst Admin.
 - `index.html` — веб-страница проекта.
 - `admin/` — исходный код FinAnalyst Admin на React, TypeScript и Vite.
 - `supabase/` — SQL-настройки справочников, семантического слоя и удаления импорта.
@@ -23,6 +24,12 @@ npm run dev
 ```bash
 npm run lint
 npm run build
+```
+
+Обновление автономного `FinAnalyst_Admin.html` в корне репозитория:
+
+```bash
+npm run build:release
 ```
 
 Подключение к Supabase выполняется через Project URL и Publishable key в `admin/src/lib/supabase.ts`. Доступ пользователей ограничивается Supabase Authentication и RLS. Secret key, `service_role`, пароль базы и другие секреты не должны попадать в репозиторий.

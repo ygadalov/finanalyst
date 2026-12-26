@@ -17,6 +17,14 @@ npm run build
 npm run preview
 ```
 
+Автономная однофайловая версия:
+
+```bash
+npm run build:release
+```
+
+Команда создаёт `dist/FinAnalyst_Admin.html` и копию `../FinAnalyst_Admin.html` в корне общего репозитория. Имя `index.html` в каталоге `admin/` остаётся технической точкой входа Vite.
+
 ## Подключение
 
 Проект уже настроен на Supabase через Project URL и Publishable key в `src/lib/supabase.ts`. Секретные ключи в код не помещаются. Для входа используется пользователь из Supabase Authentication. Доступ к таблицам и Storage ограничивается RLS-политиками.
