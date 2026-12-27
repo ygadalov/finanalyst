@@ -16,6 +16,10 @@ begin
     raise exception 'Для удаления требуется авторизация.';
   end if;
 
+  if not public.is_admin() then
+    raise exception 'Недостаточно прав: режим только чтения.';
+  end if;
+
   if exists (
     select 1 from public.source_documents
     where id = document_uuid and status = 'processing'
