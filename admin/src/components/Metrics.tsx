@@ -240,7 +240,7 @@ export default function Metrics({ readOnly = false }: { readOnly?: boolean }) {
     <section className="min-w-0">
       <div className="border-b border-[#d0d0c8] px-5 py-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div><h2 className="text-xl font-semibold tracking-tight">Семантический слой</h2><p className="mt-1 text-sm text-[#6c6e64]">Каталог метрик FinAnalyst, формулы и расчёт в Supabase. Денежные результаты показаны в размерности выбранного периода.</p></div>
+          <div><h2 className="text-xl font-semibold tracking-tight">Семантический слой</h2><p className="mt-1 text-sm text-[#6c6e64]">Каталог метрик FinAnalyst, формулы и расчёт показателей. Денежные результаты показаны в размерности выбранного периода.</p></div>
           {!readOnly && <button className={primaryButtonClass} onClick={() => { setBuilder(newBuilder()); setPreview({ loading: false, value: null, attempted: false }) }}><Plus size={16} />Новый показатель</button>}
         </div>
         <div className="mt-5 grid gap-3 md:grid-cols-3">

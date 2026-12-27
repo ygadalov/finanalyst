@@ -28,11 +28,11 @@ export default function Login() {
           <h1 className="max-w-md text-4xl font-medium leading-[1.08] tracking-[-0.035em] sm:text-5xl">Данные, источник и каждая версия.</h1>
           <p className="mt-6 max-w-md text-base leading-7 text-[#c7c8be]">Единое рабочее пространство для РСБУ: исходные XLSX, актуальные показатели и история уточнений.</p>
         </div>
-        <div className="flex flex-col gap-4 border-t border-[#3a3d34] pt-5 text-[#96998b] sm:flex-row sm:items-end sm:justify-between"><p className="text-xs leading-5">Подключено к защищённому проекту Supabase.<br />Доступ только по учётной записи.</p><BrandSignature /></div>
+        <div className="flex flex-col gap-4 border-t border-[#3a3d34] pt-5 text-[#96998b] sm:flex-row sm:items-end sm:justify-between"><p className="text-xs leading-5">Подключение к защищённой базе данных РСБУ.<br />Доступ только по учётной записи.</p><BrandSignature /></div>
       </section>
       <section className="flex items-center justify-center p-6 sm:p-12">
         <form onSubmit={submit} className="w-full max-w-md">
-          <div className="mb-8 border-b border-[#cacac2] pb-6"><h2 className="text-2xl font-semibold tracking-tight text-[#292b24]">Вход в FinAnalyst Admin</h2><p className="mt-2 text-[15px] leading-6 text-[#6c6d64]">Используйте email и пароль пользователя, созданного в Supabase Authentication.</p></div>
+          <div className="mb-8 border-b border-[#cacac2] pb-6"><h2 className="text-2xl font-semibold tracking-tight text-[#292b24]">Вход в FinAnalyst Admin</h2><p className="mt-2 text-[15px] leading-6 text-[#6c6d64]">Используйте email и пароль вашей учётной записи FinAnalyst Admin.</p></div>
           <div className="space-y-5">
             <Field label="Email" required><input className={inputClass} type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@company.ru" /></Field>
             <Field label="Пароль" required><input className={inputClass} type="password" autoComplete="current-password" required minLength={6} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="••••••••" /></Field>

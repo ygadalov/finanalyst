@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { BookOpen, Building2, Calculator, Database, Eye, FileSpreadsheet, FileUp, LogOut, Menu, PanelLeftClose, ShieldCheck, X } from 'lucide-react'
+import { BookOpen, Building2, Calculator, Database, Eye, FileSpreadsheet, FileUp, LogOut, Menu, PanelLeftClose, ShieldCheck, WifiOff, X } from 'lucide-react'
 import { Toaster } from 'sonner'
-import { supabase } from './lib/supabase'
+import { supabase, SUPABASE_NETWORK_ERROR_EVENT, SUPABASE_NETWORK_RESTORED_EVENT } from './lib/supabase'
 import Login from './components/Login'
 import Registry from './components/Registry'
 import Facts from './components/Facts'
@@ -29,6 +29,7 @@ export default function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined)
   const [tab, setTab] = useState<Tab>('registry')
   const [mobileMenu, setMobileMenu] = useState(false)
+  const [connectionWarning, setConnectionWarning] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
     try {
       return window.localStorage.getItem('finanalyst_admin_sidebar_collapsed') === '1'
@@ -45,6 +46,17 @@ export default function App() {
     void supabase.auth.getSession().then(({ data }) => setSession(data.session))
     const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next))
     return () => data.subscription.unsubscribe()
+  }, [])
+
+  useEffect(() => {
+    const onNetworkError = () => setConnectionWarning(true)
+    const onNetworkRestored = () => setConnectionWarning(false)
+    window.addEventListener(SUPABASE_NETWORK_ERROR_EVENT, onNetworkError)
+    window.addEventListener(SUPABASE_NETWORK_RESTORED_EVENT, onNetworkRestored)
+    return () => {
+      window.removeEventListener(SUPABASE_NETWORK_ERROR_EVENT, onNetworkError)
+      window.removeEventListener(SUPABASE_NETWORK_RESTORED_EVENT, onNetworkRestored)
+    }
   }, [])
 
   useEffect(() => {
@@ -169,11 +181,12 @@ export default function App() {
         <header className="sticky top-0 z-20 flex min-h-[73px] items-center justify-between border-b border-[#3a3d34] bg-[#171914]/95 px-4 py-3 text-[#f1f0e9] backdrop-blur-sm sm:px-5 lg:border-[#c6c7be] lg:bg-[#f5f4ef]/95 lg:text-[#292b25]">
           <div className="flex items-center gap-3">
             <button ref={menuButtonRef} type="button" className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-[#55594c] text-[#e4e5dc] transition hover:bg-[#292c24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5c7b2] lg:hidden" aria-label={mobileMenu ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={mobileMenu} aria-controls="main-navigation" onClick={() => setMobileMenu(!mobileMenu)}>{mobileMenu ? <X size={19} /> : <Menu size={19} />}</button>
-            <div><h1 className="text-lg font-semibold tracking-tight">{active.label}</h1><p className="hidden text-xs text-[#a9ac9e] sm:block lg:text-[#71736a]">Supabase · актуальные данные РСБУ</p></div>
+            <div><h1 className="text-lg font-semibold tracking-tight">{active.label}</h1><p className="hidden text-xs text-[#a9ac9e] sm:block lg:text-[#71736a]">Актуальные данные РСБУ</p></div>
           </div>
           {readOnly ? <div className="flex items-center gap-2 rounded-full border border-[#8a7a50] bg-[#3a3324] px-3 py-2 text-xs text-[#e4d8b8] lg:border-[#d1c39f] lg:bg-[#eee7d6] lg:text-[#665735]" role="status" aria-label="Режим только чтения"><Eye size={16} /><span className="hidden sm:inline">Только чтение</span></div> : <div className="flex items-center gap-2 rounded-full border border-[#4f6640] bg-[#24321f] px-3 py-2 text-xs text-[#c4dbb4] lg:border-[#b6c8a7] lg:bg-[#e5ecde] lg:text-[#38532d]" role="status" aria-label="Защищённый сеанс"><ShieldCheck size={16} /><span className="hidden sm:inline">Защищённый сеанс</span></div>}
         </header>
         {readOnly && <div className="flex items-start gap-3 border-b border-[#d7cbaa] bg-[#eee7d6] px-5 py-3 text-sm text-[#665735]" role="status"><Eye className="mt-0.5 shrink-0" size={17} /><p className="leading-5"><span className="font-medium">Режим только чтения.</span> Загрузка, редактирование и удаление данных отключены.</p></div>}
+        {connectionWarning && <div className="flex items-start gap-3 border-b border-[#d5a49c] bg-[#f4e2df] px-4 py-3 text-sm text-[#74362f] sm:px-5" role="alert"><WifiOff className="mt-0.5 shrink-0" size={18} /><p className="min-w-0 flex-1 leading-5"><span className="font-medium">Соединение с сервером данных нестабильно.</span> Часть данных может быть не загружена. Проверьте сеть или VPN и повторите операцию.</p><button type="button" className="flex min-h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-md transition hover:bg-[#e9cfc9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c332e]" aria-label="Скрыть предупреждение о соединении" onClick={() => setConnectionWarning(false)}><X size={17} /></button></div>}
         <main className="min-w-0">
           {currentTab === 'registry' && <Registry onNavigate={navigate} readOnly={readOnly} />}
           {currentTab === 'facts' && <Facts readOnly={readOnly} />}
