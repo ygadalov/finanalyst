@@ -79,6 +79,10 @@ Secret key, `service_role`, пароль базы и другие секреты
 - [Дорожная карта (Roadmap)](https://ygadalov.github.io/finanalyst/docs/reference/FinAnalyst_Roadmap_v4.0.html) — какие изменения планируются в приложении и методике FARM-Score.
 - [Этапы реализации](docs/IMPLEMENTATION_PLAN_V4.md) — порядок работ, зависимости и критерии готовности.
 
+## План развития FinAnalyst Admin
+
+- [Дорожная карта FinAnalyst Admin](https://ygadalov.github.io/finanalyst/docs/reference/FinAnalyst_Admin_Roadmap.html) — этапы развития, приоритеты, статусы задач и критерии готовности.
+
 ## Области применения
 
 Проект может использоваться для кредитного анализа, due diligence, мониторинга контрагентов, финансового контроля и подготовки управленческой отчётности.
