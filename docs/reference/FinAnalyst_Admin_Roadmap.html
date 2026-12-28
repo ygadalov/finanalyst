@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinAnalyst Admin — План развития</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root{
+        --ink:#0f172a; --body:#1e293b; --muted:#64748b; --faint:#94a3b8;
+        --line:#e2e8f0; --line2:#f1f5f9; --bg:#ffffff; --soft:#f8fafc;
+        --primary:#2563eb; --primary-light:#eff6ff;
+        --accent:#7c3aed; --green:#059669; --amber:#d97706; --red:#dc2626;
+        --maxw:880px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{
+        font-family:'Manrope',system-ui,sans-serif; color:var(--body);
+        background:var(--soft); line-height:1.62; font-size:15px;
+        -webkit-font-smoothing:antialiased;
+    }
+    .page{
+        max-width:var(--maxw); margin:0 auto; background:var(--bg);
+        padding:64px 72px; box-shadow:0 1px 3px rgba(0,0,0,.06);
+    }
+    h1,h2,h3,h4{color:var(--ink); font-weight:800; line-height:1.25; letter-spacing:-0.01em;}
+    h2{font-size:26px; margin:0 0 4px; padding-top:8px;}
+    h3{font-size:19px; margin:34px 0 12px; padding-bottom:8px; border-bottom:2px solid var(--line);}
+    h4{font-size:15.5px; font-weight:700; margin:24px 0 8px; color:var(--body);}
+    p{margin:0 0 13px;}
+    ul,ol{margin:0 0 14px; padding-left:22px;}
+    li{margin:5px 0;}
+    a{color:var(--primary); text-decoration:none;}
+    strong{font-weight:700; color:var(--ink);}
+    code{font-family:'JetBrains Mono',monospace; font-size:.88em; background:var(--primary-light);
+        color:#1e40af; padding:1px 6px; border-radius:5px; font-weight:500;}
+    .lead{font-size:16.5px; color:var(--muted); line-height:1.6;}
+    .sec-num, nav b, .stage{font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700;
+        color:var(--primary); letter-spacing:.06em; display:block; margin-bottom:2px;}
+    section{margin-bottom:8px; padding-top:20px;}
+    section + section{border-top:1px solid var(--line2);}
+    .note{border-left:4px solid var(--primary); background:var(--primary-light);
+        padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px;}
+    .warn{border-left:4px solid var(--amber); background:#fffbeb;
+        padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px;}
+    .danger{border-left:4px solid var(--red); background:#fef2f2;
+        padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px;}
+    .ok{border-left:4px solid var(--green); background:#f0fdf4;
+        padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px;}
+    .note .tag,.warn .tag,.danger .tag,.ok .tag{font-weight:800; font-size:11px;
+        text-transform:uppercase; letter-spacing:.05em; display:block; margin-bottom:3px;}
+    .note .tag{color:var(--primary);} .warn .tag{color:var(--amber);}
+    .danger .tag{color:var(--red);} .ok .tag{color:var(--green);}
+    table{width:100%; border-collapse:collapse; margin:16px 0; font-size:13.5px;}
+    th{background:var(--soft); text-align:left; font-weight:700; color:var(--ink);
+        padding:9px 12px; border:1px solid var(--line); font-size:12.5px;}
+    td{padding:8px 12px; border:1px solid var(--line); vertical-align:top;}
+    td code{font-size:.85em;}
+    tr:nth-child(even) td{background:#fcfdfe;}
+    pre{font-family:'JetBrains Mono',monospace; font-size:12.5px; line-height:1.6;
+        background:var(--soft); border:1px solid var(--line); border-radius:8px;
+        padding:13px 16px; margin:14px 0; overflow-x:auto; color:#334155;}
+    /* Код задачи в заголовке пункта */
+    .id{font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700;
+        letter-spacing:.04em; color:#fff; background:var(--primary);
+        padding:2px 8px; border-radius:6px; margin-right:9px; vertical-align:2px;}
+    .id.m{background:var(--accent);} .id.p{background:var(--green);} .id.f{background:var(--muted);}
+    .id.t{background:var(--amber);}
+    /* Статусные метки в сводной таблице */
+    .st{font-weight:700; font-size:12.5px; white-space:nowrap;}
+    .st-done{color:var(--green);} .st-open{color:var(--amber);} .st-new{color:var(--primary);}
+    .eff{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); white-space:nowrap;}
+    .cover{min-height:86vh; display:flex; flex-direction:column; justify-content:center;
+        padding:64px 72px;}
+    .cover .brand{display:flex; align-items:flex-start; gap:12px; margin-bottom:40px;}
+    .cover .mark{width:27px; height:27px; flex-shrink:0; display:block; margin-top:4px;}
+    .cover .wm{display:inline-flex; flex-direction:column; align-items:stretch;}
+    .cover .wm .nm{font-size:22px; font-weight:800; letter-spacing:.03em; text-transform:uppercase; line-height:1;
+        white-space:nowrap; padding-right:3px;
+        background:linear-gradient(135deg,#3b82f6,#7c3aed); -webkit-background-clip:text; background-clip:text;
+        -webkit-text-fill-color:transparent; color:transparent;}
+    .cover .wm small{display:block; font-size:7.5px; font-weight:600; letter-spacing:.02em; text-transform:uppercase;
+        color:var(--faint); margin-top:5px; line-height:1; white-space:nowrap;}
+    .cover h1{font-size:46px; line-height:1.1; margin:0 0 18px; letter-spacing:-0.025em;}
+    .cover h1 em{font-style:normal; color:var(--primary);}
+    .cover .sub{font-size:18px; color:var(--muted); max-width:600px; line-height:1.5;}
+    .cover .meta{margin-top:48px; display:flex; flex-wrap:wrap; gap:28px;}
+    .cover .meta div{font-size:13px;}
+    .cover .meta .k{color:var(--faint); font-weight:700; text-transform:uppercase;
+        font-size:10.5px; letter-spacing:.08em; margin-bottom:3px;}
+    .cover .meta .val{color:var(--body); font-weight:600; font-size:14px;}
+    .verdict{margin-top:36px; display:flex; gap:14px; flex-wrap:wrap;}
+    .vbadge{display:flex; align-items:center; gap:9px; background:var(--primary-light); border:1px solid #bfdbfe;
+        border-radius:10px; padding:11px 16px; font-size:13.5px; font-weight:600; color:#1e40af;}
+    .vbadge svg{width:18px; height:18px; flex-shrink:0;}
+    hr{border:none; border-top:1px solid var(--line); margin:28px 0;}
+    .small{font-size:12.5px; color:var(--muted);}
+    /* Мобильная адаптация: узкий экран не должен уезжать вбок */
+    @media screen and (max-width:700px){
+        .page,.cover{padding:32px 20px;}
+        .cover{min-height:auto;}
+        .cover h1{font-size:32px; overflow-wrap:break-word;}
+        .cover h1 em{overflow-wrap:anywhere;}
+        .cover .sub{font-size:16px;}
+        .cover .meta{gap:18px;}
+        h2{font-size:22px;} h3{font-size:17px;}
+        table{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%;}
+        code{overflow-wrap:anywhere;}
+        .verdict{gap:10px;}
+    }
+
+    @media print{
+        @page{margin:16mm 14mm; size:A4 portrait;}
+        body{background:#fff; font-size:10.5pt; line-height:1.5;}
+        .page,.cover{box-shadow:none; max-width:none; margin:0; padding:0;}
+        .cover{min-height:auto; padding:24mm 0 0;}
+        .page-break{page-break-before:always;}
+        section{page-break-inside:auto;}
+        h2,h3,h4{page-break-after:avoid;}
+        table,.note,.warn,.danger,.ok,pre{page-break-inside:avoid;}
+        a{color:var(--ink);}
+        .no-print{display:none;}
+    }
+    .toolbar{position:fixed; top:16px; right:16px; z-index:50; display:flex; gap:8px;}
+    .toolbar button{font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;
+        border:1px solid var(--line); background:#fff; color:var(--body); padding:9px 16px;
+        border-radius:9px; box-shadow:0 2px 8px rgba(0,0,0,.08);}
+    .toolbar button:hover{border-color:var(--primary); color:var(--primary);}
+
+.cover{min-height:auto;padding-block:54px 38px}
+nav a{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-weight:700;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--primary)}
+
+article{break-inside:avoid}
+article p{margin-bottom:8px}
+.test{color:#10634e}
+section{padding:42px 0 20px}
+h2{margin-top:8px}
+footer{padding-top:24px;color:var(--muted)}
+@media print{section{break-before:page;padding-top:0}nav a{padding:6px 0}h3{margin-top:18px}}
+@media(max-width:700px){.toolbar{position:static} .cover{padding:24px 20px} .cover h1{font-size:32px} .page{overflow-wrap:anywhere}}
+
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}
+.summary div{background:var(--soft);border-top:3px solid var(--tone);padding:14px;font-size:14px;font-weight:600}
+.summary strong{display:block;color:var(--tone);font-size:30px}
+.state{display:inline-block;padding:4px 10px;border-radius:6px;color:#884503;background:#fff2d6;font-size:13px;font-weight:700;margin-bottom:12px}
+.done .state{color:#10634e;background:#e6f7ee}
+.verify .state{color:#1745a0;background:#eff6ff}
+.new .state{color:#34445f;background:#edf1f7}
+#s0{padding-top:0;break-before:auto;page-break-before:auto}
+#s0 li{margin:8px 0}
+@media(max-width:550px){.summary{grid-template-columns:1fr}.summary div{display:flex;gap:12px;align-items:center;padding:6px 12px}.summary strong{font-size:22px}}
+@media print{.state,.summary div{print-color-adjust:exact}article p{font-size:10pt;line-height:1.4}article h3{margin-top:16px}}
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+    <button onclick="window.print()">🖨 Печать / PDF</button>
+</div>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+    <div class="brand">
+        <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="17 17 86 86" fill="none"><defs><linearGradient id="faMark" x1="17" y1="103" x2="103" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"></stop><stop offset="1" stop-color="#34d399"></stop></linearGradient></defs><path d="M17.00 103.00 L17.00 80.48 Q17.00 70.15 27.33 70.15 L33.71 70.15 L33.71 103.00 Z" fill="url(#faMark)"></path><path d="M40.10 103.00 L40.10 68.05 Q40.10 57.73 50.42 57.73 L56.81 57.73 L56.81 103.00 Z" fill="url(#faMark)"></path><path d="M63.19 103.00 L63.19 50.93 Q63.19 40.60 73.52 40.60 L79.90 40.60 L79.90 103.00 Z" fill="url(#faMark)"></path><path d="M86.29 103.00 L86.29 27.33 Q86.29 17.00 96.62 17.00 L103.00 17.00 L103.00 103.00 Z" fill="url(#faMark)"></path></svg>
+        <div class="wm"><span class="nm">FIN ANALYST</span><small>ADMIN · БАЗА ОТЧЁТНОСТИ РСБУ</small></div>
+    </div>
+<h1>План развития <em>Admin</em></h1>
+<div class="sub">От импорта бухгалтерской отчётности до проверки показателей и передачи данных в FinAnalyst.</div>
+<div class="verdict"><span class="vbadge">6 этапов</span><span class="vbadge">18 задач</span><span class="vbadge">Проект для обсуждения</span></div></div>
+<main class="page">
+<section id="s0">
+<div class="stage">00　/　ОБЗОР</div>
+<h2>Текущее состояние приложения</h2>
+<p class="lead">FinAnalyst Admin · MVP · Сверка от 28.12.2026</p>
+<p>Версия пакета <code>0.0.0</code> указана в package.json. Основа сверки — <a href="https://github.com/ygadalov/finanalyst/tree/d94b5d1">коммит d94b5d1</a>. Статусы отражают исходный код. Сверку по пункту 1.1 в Supabase подтвердил владелец проекта.</p>
+<h3>Статус 18 задач развития</h3>
+<div class="summary">
+<div style="--tone:#107454"><strong>1</strong>Выполнено полностью</div>
+<div style="--tone:#1745a0"><strong>0</strong>Ожидают проверки в Supabase</div>
+<div style="--tone:#975400"><strong>11</strong>Частично реализовано</div>
+<div style="--tone:#475569"><strong>6</strong>Требуется разработка</div>
+</div>
+<p><b>Изменение с предыдущей сверки.</b> В задаче 1.1 все 109 строк SQL-справочника совпали с шаблонами FinAnalyst v3.7.7. Сверка в Supabase завершена, задача закрыта. Статусы остальных 17 задач сохранились.</p>
+<h3>Что доступно в MVP</h3>
+<ul>
+<li><strong>Доступ.</strong> Вход по учётной записи, режим чтения и адаптивное меню.</li>
+<li><strong>Реестр.</strong> Создание и редактирование компаний и отчётных периодов.</li>
+<li><strong>Импорт.</strong> Загрузка XLSX и ZIP, поиск дубликатов, проверка баланса и сравнение значений перед записью.</li>
+<li><strong>Документы.</strong> Хранение и скачивание исходных файлов, массовое удаление и восстановление предыдущих версий при настроенной функции удаления.</li>
+<li><strong>Показатели.</strong> Фильтрация, ручная корректировка, история версий и выгрузка CSV.</li>
+<li><strong>Метрики.</strong> Справочник кодов, профили, конструктор формул и предварительный расчёт.</li>
+</ul>
+<div class="note"><span class="tag">Ближайшие задачи</span><a href="#task-1-2">Снять ограничение предпросмотра</a> · <a href="#task-1-3">Проверить полноту CSV</a></div>
+</section>
+<h2>Порядок работ</h2>
+<p class="lead">Первый результат — аналитик может проверить каждую строку импорта и выгрузить всю выборку. Следующий — найти компанию, увидеть пробелы в отчётности и открыть источник любой цифры.</p>
+<nav><a href="#s0"><b>00</b><span>Текущее состояние приложения</span></a><a href="#s1"><b>01</b><span>Справочник и полнота данных</span></a><a href="#s2"><b>02</b><span>Импорт и работа с документами</span></a><a href="#s3"><b>03</b><span>Рабочее место аналитика</span></a><a href="#s4"><b>04</b><span>Контроль качества и обзор</span></a><a href="#s5"><b>05</b><span>Динамика и объяснение расчётов</span></a><a href="#s6"><b>06</b><span>Совместная работа и FinAnalyst</span></a></nav><div class="note"><span class="tag">Приоритеты</span><b>P0</b> — риск потери или неполноты данных. <b>P1</b> — ежедневные операции. <b>P2</b> — аналитика и интеграция. Сроки зависят от состава команды и готовности рабочей базы.</div>
+<section id="s1"><div class="stage">ЭТАП 01 / 06　·　P0</div><h2>Справочник и полнота данных</h2><p class="lead">Аналитик видит каждую изменённую строку до записи и получает полную выгрузку после неё. Следующие задачи — полный предпросмотр изменений и выгрузка CSV.</p><article id="task-1-1" class="done">
+<h3><span class="id">1.1</span>Синхронизировать коды РСБУ</h3><span class="state">Выполнено полностью</span>
+<p><strong>Уже реализовано.</strong> В <a href="https://github.com/ygadalov/finanalyst/commit/d94b5d11491cc8172fdf00b2714dcac63fcef316">коммите d94b5d1</a> добавлены 1105, 1330, 2420 и 4114. Обновлены 65 прежних позиций, включая 1160 и 2300. Все 105 прежних ключей сохранены, включая исторические 1120, 2421, 2430 и 2450.</p>
+<p><strong>Результат сверки.</strong> Баланс — 40 строк, ОФР — 27, ОДДС — 42. Во всех 109 записях совпали форма, код и оба наименования. Канонические ключи уникальны.</p>
+<p><strong>Закрыто 28.12.2026.</strong> Сверка в Supabase подтверждена владельцем проекта. Сохранены скрипты <a href="https://github.com/ygadalov/finanalyst/blob/d94b5d1/supabase/20261228_preview_fsbu4_backfill.sql">предпросмотра</a> и <a href="https://github.com/ygadalov/finanalyst/blob/d94b5d1/supabase/20261228_sync_fsbu4_line_mappings.sql">миграции</a>.</p>
+<p class="test"><b>Критерий готовности.</b> В базе подтверждены 40 / 27 / 42 соответствия без дублей. По четырём кодам нет расхождений с фактами. Суммы, версии и источники сохранены. На тестовой копии повторный запуск меняет 0 фактов, восстановление исходных привязок проверено.</p>
+</article>
+<article id="task-1-2" class="partial">
+<h3><span class="id">1.2</span>Показать все уточнения</h3><span class="state">Частично реализовано</span>
+<p><strong>Уже реализовано.</strong> До записи видны новые и уточнённые значения, в том числе «было → станет». Предпросмотр ограничен первыми 40 изменениями.</p>
+<p><strong>Что осталось сделать.</strong> Добавить страницы, поиск по коду и фильтры по форме, периоду и статусу. Рядом с подтверждением показать объём записи и число скрытых фильтром строк.</p>
+<p class="test"><b>Критерий готовности.</b> В файле с 95 изменениями видны все 95, включая последнее уточнение. Переключение фильтра не меняет состав загрузки.</p>
+</article>
+<article id="task-1-3" class="partial">
+<h3><span class="id">1.3</span>Выгружать весь результат в CSV</h3><span class="state">Частично реализовано</span>
+<p><strong>Уже реализовано.</strong> CSV учитывает фильтры. Запрос ограничен 10 000 строками, а сервер может вернуть меньше.</p>
+<p><strong>Что осталось сделать.</strong> Читать страницы в стабильном порядке с уникальным ключом, показывать прогресс и сверять число записей. При изменении выборки предложить повтор.</p>
+<p class="test"><b>Критерий готовности.</b> При лимите сервера 1 000 выборка из 12 345 строк выгружается без повторов и потерь. При сбое страницы приложение не сообщает об успешной выгрузке.</p>
+</article>
+</section><section id="s2"><div class="stage">ЭТАП 02 / 06　·　P0</div><h2>Импорт и работа с документами</h2><p class="lead">У оператора есть ответ на три вопроса. Что записалось? Что нужно исправить? Что произойдёт при повторе?</p><article id="task-2-1" class="partial">
+<h3><span class="id">2.1</span>Сделать очередь управляемой</h3><span class="state">Частично реализовано</span>
+<p><strong>Уже реализовано.</strong> Очередь принимает несколько XLSX и ZIP, показывает статусы и итоги анализа. Завершённые позиции можно убрать.</p>
+<p><strong>Что осталось сделать.</strong> Разделить проверку, сравнение, подтверждение и запись. Добавить общий прогресс, фильтр ошибок и повтор только неудачных файлов. Сохранять протокол с ИНН, периодом, итогами и причиной ошибки.</p>
+<p class="test"><b>Критерий готовности.</b> Из десяти файлов два ошибочны. Повтор обрабатывает только эти два. У восьми успешных не возникает новых версий. Протокол можно выгрузить в Excel.</p>
+</article>
+<article id="task-2-2" class="partial">
+<h3><span class="id">2.2</span>Предотвратить частичную запись</h3><span class="state">Частично реализовано</span>
+<p><strong>Уже реализовано.</strong> Приложение сверяет хеши файлов и при ошибке пытается удалить созданные записи и файл из хранилища.</p>
+<p><strong>Что осталось сделать.</strong> Проверить сбой между загрузкой файла в хранилище и сохранением фактов. Сделать запись в базе атомарной для одного документа. Для хранилища предусмотреть отдельное восстановление. Повтор распознавать по компании, содержимому и состоянию обработки.</p>
+<p class="test"><b>Критерий готовности.</b> После обрыва посередине документа прежняя отчётность остаётся доступной. Повтор завершает импорт один раз. Несвязанные файлы попадают в список для проверки.</p>
+</article>
+<article id="task-2-3" class="partial">
+<h3><span class="id">2.3</span>Показывать состав массового удаления</h3><span class="state">Частично реализовано</span>
+<p><strong>Уже реализовано.</strong> Диалог показывает число документов и связанных версий. Во время удаления виден прогресс.</p>
+<p><strong>Что осталось сделать.</strong> После смены фильтра часть выбранных документов может быть скрыта. Показать компании, периоды, файлы и число связанных версий. По умолчанию предложить действие только с видимыми строками.</p>
+<p class="test"><b>Критерий готовности.</b> Из семи выбранных видны три. Диалог явно разделяет 3 и 4. При отмене ничего не удаляется. После подтверждения перечислены успешные операции и ошибки.</p>
+</article>
+</section><section id="s3"><div class="stage">ЭТАП 03 / 06　·　P1</div><h2>Рабочее место аналитика</h2><p class="lead">Поиск можно делать параллельно с первым этапом. Для карточки нужен единый выбор компании и периода во всех разделах.</p><article id="task-3-1" class="new">
+<h3><span class="id">3.1</span>Найти компанию и сохранить выбор</h3><span class="state">Требуется разработка</span>
+<p><strong>Текущее состояние.</strong> В реестре можно выбрать компанию вручную. При переходе между разделами выбор компании и периода теряется.</p>
+<p><strong>Что осталось сделать.</strong> Добавить поиск по ИНН и названию, недавние и избранные компании. Передавать идентификаторы компании и периода из реестра в показатели, документы и метрики. При смене компании сбрасывать несовместимый период.</p>
+<p class="test"><b>Критерий готовности.</b> После перехода из периода в документы и обратно остаются компания, период, поиск и страница. Выйдя из учётной записи, пользователь не оставляет следующему свой выбор.</p>
+</article>
+<article id="task-3-2" class="partial">
+<h3><span class="id">3.2</span>Собрать карточку компании</h3><span class="state">Частично реализовано</span>
+<p><strong>Уже реализовано.</strong> В реестре есть реквизиты компании и список её отчётных периодов.</p>
+<p><strong>Что осталось сделать.</strong> В шапке показывать ИНН, дату отчётности, тип периода и единицы. В матрице «форма × период» различать наличие данных, отсутствие, неприменимость и замечания. Из ячейки открывать нужную форму.</p>
+<p class="test"><b>Критерий готовности.</b> У компании с годовой и промежуточной отчётностью одного года периоды различимы. Неприменимая форма не снижает полноту.</p>
+</article>
+<article id="task-3-3" class="partial">
+<h3><span class="id">3.3</span>Упростить таблицы и навигацию</h3><span class="state">Частично реализовано</span>
+<p><strong>Уже реализовано.</strong> В показателях работают фильтры и переход по страницам. Боковое меню сворачивается и адаптируется к экрану.</p>
+<p><strong>Что осталось сделать.</strong> Закрепить заголовки и коды, добавить сортировку, выбор столбцов, плотность и сохранённые фильтры. Заменить названия таблиц базы и хранилищ понятными подписями. В меню объединить данные, проверки и настройки.</p>
+<p class="test"><b>Критерий готовности.</b> На узком экране прокручивается таблица внутри блока. Фильтры доступны с клавиатуры, статусы читаются без цвета. Пользователь с правами чтения не видит команд записи.</p>
+</article>
+</section><section id="s4"><div class="stage">ЭТАП 04 / 06　·　P1</div><h2>Контроль качества и обзор</h2><p class="lead">Сначала определить правила и ожидаемые формы для каждого типа отчётности. Затем строить сводку по тем же правилам, чтобы цифры на главном экране можно было проверить.</p><article id="task-4-1" class="partial">
+<h3><span class="id">4.1</span>Разделить ошибки и предупреждения</h3><span class="state">Частично реализовано</span>
+<p><strong>Уже реализовано.</strong> При импорте приложение проверяет равенство баланса и выявляет повторные файлы.</p>
+<p><strong>Что осталось сделать.</strong> Расширить существующую проверку баланса. Сверять итоги с детализацией при полном раскрытии и сопоставимых единицах. Выделять дубли, неизвестные коды, пропуски источников и резкие изменения. Для каждого правила указать область применения, допуск и причину.</p>
+<p class="test"><b>Критерий готовности.</b> Несходящийся баланс блокирует подтверждение по текущему правилу. Скачок выручки допускает проверку с комментарием. Ноль отличается от пропуска, неизвестная строка сохраняется.</p>
+</article>
+<article id="task-4-2" class="new">
+<h3><span class="id">4.2</span>Дать путь от замечания к исправлению</h3><span class="state">Требуется разработка</span>
+<p><strong>Текущее состояние.</strong> Предупреждения отображаются у отдельных файлов в очереди импорта. Общего списка замечаний пока нет.</p>
+<p><strong>Что осталось сделать.</strong> Создать очередь с фильтрами по компании, периоду, важности и статусу. Из замечания открывать конкретную строку и источник. Показывать ожидаемое и фактическое значения, разницу и единицы измерения.</p>
+<p class="test"><b>Критерий готовности.</b> После уточнения документа проверка повторяется. Закрытое замечание исчезает из активных, но его причина и результат доступны в истории.</p>
+</article>
+<article id="task-4-3" class="new">
+<h3><span class="id">4.3</span>Добавить стартовый экран «Обзор»</h3><span class="state">Требуется разработка</span>
+<p><strong>Текущее состояние.</strong> После входа открывается реестр компаний. Сводка по всей базе пока отсутствует.</p>
+<p><strong>Что осталось сделать.</strong> Показать компании, периоды, документы, актуальные показатели, последние загрузки и проблемы. Полноту считать как долю полученных применимых форм среди ожидаемых. Если состав неизвестен, выводить «не определено».</p>
+<p class="test"><b>Критерий готовности.</b> При 8 полученных формах из 10 ожидаемых полнота равна 80%. Нажатие на число пропусков открывает ровно две позиции с теми же фильтрами и правами доступа.</p>
+</article>
+</section><section id="s5"><div class="stage">ЭТАП 05 / 06　·　P2</div><h2>Динамика и объяснение расчётов</h2><p class="lead">Когда данные проверены, аналитик должен проследить путь от результата метрики до конкретной ячейки исходного файла.</p><article id="task-5-1" class="new">
+<h3><span class="id">5.1</span>Сравнить периоды</h3><span class="state">Требуется разработка</span>
+<p><strong>Текущее состояние.</strong> Показатели выводятся списком с фильтром по году. Сравнения периодов в одной таблице пока нет.</p>
+<p><strong>Что осталось сделать.</strong> Сохранить текущий список и добавить режим «Динамика» с периодами в столбцах, абсолютной и относительной разницей. Показывать уточнения, единицы и возможность скопировать диапазон в Excel.</p>
+<p class="test"><b>Критерий готовности.</b> При выручке 100 и 120 показаны +20 и +20%. При нулевой базе процент не рассчитывается. Несопоставимые периоды явно отмечены.</p>
+</article>
+<article id="task-5-2" class="partial">
+<h3><span class="id">5.2</span>Раскрыть историю показателя</h3><span class="state">Частично реализовано</span>
+<p><strong>Уже реализовано.</strong> Для показателя доступна история версий. У импортированных значений сохраняются документ, лист и адрес ячейки.</p>
+<p><strong>Что осталось сделать.</strong> Открывать боковую панель с предыдущим и текущим значениями, автором, временем, причиной и документом. Добавить просмотр листа XLSX с выделением ячейки в пределах прав пользователя.</p>
+<p class="test"><b>Критерий готовности.</b> От уточнённой строки 2110 можно перейти к обеим версиям и их источникам. Для ручной корректировки без файла видна причина. Отсутствующий адрес ячейки не подменяется догадкой.</p>
+</article>
+<article id="task-5-3" class="partial">
+<h3><span class="id">5.3</span>Расширить конструктор метрик</h3><span class="state">Частично реализовано</span>
+<p><strong>Уже реализовано.</strong> В конструкторе можно собрать формулу из элементов, выбрать профиль и проверить результат на данных компании.</p>
+<p><strong>Что осталось сделать.</strong> Показывать формулу, подстановку, единицы, зависимости и недостающие данные. Добавить копирование формулы и историю редакций. Проверять циклы и деление на ноль до публикации.</p>
+<p class="test"><b>Критерий готовности.</b> Для 2200 = 24 500 и 2110 = 168 000 рентабельность продаж равна 14,58%. При отсутствии выручки указана недостающая строка. Старый расчёт воспроизводится со своей версией формулы.</p>
+</article>
+</section><section id="s6"><div class="stage">ЭТАП 06 / 06　·　P2</div><h2>Совместная работа и FinAnalyst</h2><p class="lead">Проверку доступа и восстановление данных начинать до перехода на рабочую базу. Интеграцию выпускать поэтапно, начиная с чтения.</p><article id="task-6-1" class="partial">
+<h3><span class="id">6.1</span>Проверить роли и восстановление</h3><span class="state">Частично реализовано</span>
+<p><strong>Уже реализовано.</strong> В коде предусмотрены вход через Supabase, доступ только для чтения и политики доступа к строкам и файлам.</p>
+<p><strong>Что осталось сделать.</strong> Разделить чтение, импорт, исправление и администрирование. Проверить политики доступа базы и файлов, добавить журнал действий. До переноса с тестового Supabase восстановить резервную копию на отдельном стенде.</p>
+<p class="test"><b>Критерий готовности.</b> Пользователь только для чтения не может записать данные прямым запросом. После восстановления совпадают версии, документы и связи. В журнале видны автор, действие и время.</p>
+</article>
+<article id="task-6-2" class="new">
+<h3><span class="id">6.2</span>Открыть отчётность в FinAnalyst</h3><span class="state">Требуется разработка</span>
+<p><strong>Текущее состояние.</strong> Оба приложения читают исходные XLSX. Передача выбранных периодов из Admin в FinAnalyst пока отсутствует.</p>
+<p><strong>Что осталось сделать.</strong> Из карточки передать выбранные периоды через согласованный формат с ИНН, единицами, кодами и версиями. Для первого этапа использовать локальный файл. Не передавать токены или финансовые данные в URL. Сохранить автономную загрузку XLSX.</p>
+<p class="test"><b>Критерий готовности.</b> На одинаковой отчётности из Admin и исходных XLSX совпадают строки, знаки, пропуски и FARM-Score при одном профиле. Основное приложение работает и без подключения к Admin.</p>
+</article>
+<article id="task-6-3" class="new">
+<h3><span class="id">6.3</span>Согласовать обратную запись</h3><span class="state">Требуется разработка</span>
+<p><strong>Текущее состояние.</strong> Версии сохраняются при изменении показателя в Admin. Из основного приложения отправить уточнение пока нельзя.</p>
+<p><strong>Что осталось сделать.</strong> После проверки чтения добавить уведомления о новых версиях и сравнение перед сохранением. Обратную запись включать отдельно для разрешённых ролей. При конфликте показать обе версии и запросить повторное подтверждение.</p>
+<p class="test"><b>Критерий готовности.</b> Если второй аналитик изменил данные после открытия, сохранение не затирает его версию. Отмена оставляет базу без изменений.</p>
+</article>
+</section><footer>FIN ANALYST ADMIN　/　<a href="https://github.com/ygadalov/finanalyst/tree/d94b5d1/admin/src">Исходный код</a>　·　<a href="https://github.com/ygadalov/finanalyst/blob/d94b5d1/supabase/line_mappings.sql">Справочник РСБУ</a>　·　<a href="https://ygadalov.github.io/finanalyst/docs/reference/FinAnalyst_Roadmap_v4.0.html">План FinAnalyst v4.0</a></footer></main></body></html>
