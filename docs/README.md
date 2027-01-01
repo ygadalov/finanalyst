@@ -2,9 +2,9 @@
 
 ## С чего начать
 
-1. [Дорожная карта v4.0](reference/FinAnalyst_Roadmap_v4.0.html#overview) объединяет 30 задач. Д5 и Д6 закрыты.
+1. [Дорожная карта v4.0](reference/FinAnalyst_Roadmap_v4.0.html#overview) объединяет 30 задач. Д5, Д6 и Ф9 закрыты.
 2. [План внедрения](IMPLEMENTATION_PLAN_V4.md#baseline) начинается с фиксации результатов FinAnalyst v3.7.7 и FARM-Score v3.9.
-3. На приёмке в v3.7.8 — [этап 1.1, Ф9](IMPLEMENTATION_PLAN_V4.md#f9). Проверяем совпадение факта и сценария при отсутствии строки 1230 по [контрольному примеру](reference/FinAnalyst_Roadmap_v4.0.html#f9).
+3. Закрыто в v3.7.8 — [этап 1.1, Ф9](IMPLEMENTATION_PLAN_V4.md#f9). Проверяем совпадение факта и сценария при отсутствии строки 1230 по [контрольному примеру](reference/FinAnalyst_Roadmap_v4.0.html#f9).
 4. [Разбор Roadmap](ROADMAP_REVIEW.md) содержит замеры, риски и вопросы для согласования перед изменением модели.
 
 ## Справочные материалы
