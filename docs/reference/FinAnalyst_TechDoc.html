@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FIN ANALYST — Техническая документация (v3.7.7)</title>
+<title>FIN ANALYST — Техническая документация (v3.7.8)</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
 <style>
@@ -178,7 +178,7 @@
     <h1>Техническая<br>документация <em>кода</em></h1>
     <div class="sub">Полное руководство по архитектуре, движкам и сопровождению одностраничного веб‑приложения финансового анализа FARM‑Score.</div>
     <div class="meta">
-        <div><div class="k">Версия приложения</div><div class="val">v3.7.7</div></div>
+        <div><div class="k">Версия приложения</div><div class="val">v3.7.8</div></div>
         <div><div class="k">Модель оценки</div><div class="val">FARM‑Score v3.9</div></div>
         <div><div class="k">Формат</div><div class="val">Single‑file HTML · Vanilla JS</div></div>
         <div><div class="k">Объём кода</div><div class="val">≈ 10 224 строк</div></div>
@@ -247,7 +247,7 @@
     <p class="lead">FIN ANALYST — браузерный инструмент финансового анализа российской бухгалтерской отчётности (ГИР БО). Пользователь загружает выгрузки .xlsx/.zip с bo.nalog.gov.ru, приложение парсит формы, рассчитывает коэффициенты, интегральный балл FARM‑Score, формирует рекомендации и сценарные прогнозы.</p>
 
     <h4>Ключевая характеристика: один автономный файл</h4>
-    <p>Всё приложение — это <strong>единственный HTML‑файл</strong> (<code>FinAnalyst_v3.7.7.html</code>, ≈10 224 строк): разметка, стили и логика в одном документе. Нет сборки, нет npm, нет транспиляции. Файл открывается двойным кликом в любом современном браузере и работает полностью на стороне клиента — данные никуда не отправляются.</p>
+    <p>Всё приложение — это <strong>единственный HTML‑файл</strong> (<code>FinAnalyst_v3.7.8.html</code>, ≈10 280 строк): разметка, стили и логика в одном документе. Нет сборки, нет npm, нет транспиляции. Файл открывается двойным кликом в любом современном браузере и работает полностью на стороне клиента — данные никуда не отправляются.</p>
 
     <div class="tbl-scroll"><table class="t-mono">
         <thead><tr><th>Зависимость</th><th>Версия</th><th>Назначение</th></tr></thead>
@@ -316,7 +316,7 @@
 <section id="s3" class="page-break">
     <span class="sec-num">РАЗДЕЛ 3</span>
     <h2>Карта файла по строкам</h2>
-    <p>Ориентиры по <code>FinAnalyst_v3.7.7.html</code> (≈10 224 строк). Номера приблизительные — при правках смещаются, поэтому ищите по якорям‑комментариям <code>// ═══ … ═══</code> и сигнатурам функций. Блоки перечислены в порядке следования в файле.</p>
+    <p>Ориентиры по <code>FinAnalyst_v3.7.8.html</code> (≈10 280 строк). Номера приблизительные — при правках смещаются, поэтому ищите по якорям‑комментариям <code>// ═══ … ═══</code> и сигнатурам функций. Блоки перечислены в порядке следования в файле.</p>
 
     <div class="tbl-scroll"><table class="t-mono">
         <thead><tr><th>Строки</th><th>Блок</th><th>Содержимое</th></tr></thead>
@@ -847,7 +847,7 @@ const hasLoss = nonBoundaryResults.some(r =&gt;
     <p>Это позволяет, двигая выручку (→ 4111, 4121 по связям) и долг (→ 4123), корректно пересчитывать денежный поток, сохраняя «прочие» статьи нетронутыми.</p>
 
     <h4>Мост к движку — scOverrides()</h4>
-    <p>Функция собирает <code>lineOverrides</code> для <code>calcFinancials</code>: применяет связи, кладёт значения драйверов, пересчитывает производные (<code>1600</code> активы на дельту пассивов; <code>4100</code> из компонентов). Этот объект передаётся в <code>calcFinancials(comp, year, prevYear, overrides)</code> — и весь движок работает на сценарных данных.</p>
+    <p>С v3.7.8 <code>scReadFacts()</code> хранит пропуски в <code>missing</code>, а ручной ввод по отсутствующим строкам в <code>entered</code>. Ноль в полях для арифметики не подменяет исходный пропуск. После применения связей <code>scChanges()</code> передаёт в движок только изменённые строки и явно введённые значения. Строки 1600 и 4100 пересчитываются при изменении составляющих, если сам итог раскрыт. Сброс и пресеты очищают ручные значения. Конструктор отчёта применяет те же правила в отдельном состоянии. Данные предыдущего года сохраняются.</p>
 
     <h4>Пресеты (SC_PRESETS)</h4>
     <p>Три готовых сценария — <strong>Негативный</strong> (стресс‑тест), <strong>Умеренный</strong> (базовый), <strong>Позитивный</strong> (оптимистичный). Каждый задаёт дельты в % на мастер/независимых строках; слейвы пересчитываются автоматически.</p>
@@ -861,7 +861,7 @@ const hasLoss = nonBoundaryResults.some(r =&gt;
     <div class="tbl-scroll"><table class="t-mono">
         <thead><tr><th>Состояние</th><th>Условие</th><th>Оформление</th></tr></thead>
         <tbody>
-            <tr><td>Исходный</td><td>нет пресета и <code>SC.cur == SC.fact</code> (прогноз = факт)</td><td>ghost‑плашка, без заливки зоны — только пунктир; отклонение «— 0.0»</td></tr>
+            <tr><td>Исходный</td><td>нет пресета, значения совпадают с фактом, для пропусков нет ручного ввода</td><td>ghost‑плашка, без заливки зоны — только пунктир; отклонение «— 0.0»</td></tr>
             <tr><td>Ручной</td><td>нет пресета, драйверы изменены вручную</td><td>нейтральный (серый)</td></tr>
             <tr><td>Негативный / Умеренный / Позитивный</td><td>активен пресет (<code>SC.activePreset</code>)</td><td>цвет по семантике (красный / жёлтый / зелёный)</td></tr>
         </tbody>
@@ -1358,7 +1358,7 @@ document.<span class="fn">addEventListener</span>(<span class="st">'click'</span
     <hr>
     <div style="display:flex; align-items:center; gap:12px; margin-top:6px;">
         <svg width="34" height="34" viewBox="17 17 86 86" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><defs><linearGradient id="faFoot" x1="17" y1="103" x2="103" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"></stop><stop offset="1" stop-color="#34d399"></stop></linearGradient></defs><path d="M17.00 103.00 L17.00 80.48 Q17.00 70.15 27.33 70.15 L33.71 70.15 L33.71 103.00 Z" fill="url(#faFoot)"></path><path d="M40.10 103.00 L40.10 68.05 Q40.10 57.73 50.42 57.73 L56.81 57.73 L56.81 103.00 Z" fill="url(#faFoot)"></path><path d="M63.19 103.00 L63.19 50.93 Q63.19 40.60 73.52 40.60 L79.90 40.60 L79.90 103.00 Z" fill="url(#faFoot)"></path><path d="M86.29 103.00 L86.29 27.33 Q86.29 17.00 96.62 17.00 L103.00 17.00 L103.00 103.00 Z" fill="url(#faFoot)"></path></svg>
-        <p class="small" style="margin:0;"><strong>FIN ANALYST</strong> · Техническая документация по коду · версия приложения v3.7.7 · модель FARM‑Score v3.9.<br>
+        <p class="small" style="margin:0;"><strong>FIN ANALYST</strong> · Техническая документация по коду · версия приложения v3.7.8 · модель FARM‑Score v3.9.<br>
         Документ предназначен для разработчика, принимающего проект на сопровождение. Эталон бизнес‑логики — <code>FARM_Score_v3.9.pdf</code>. При правках соблюдайте версионирование и чек‑лист регрессии (§25).</p>
     </div>
 </section>
