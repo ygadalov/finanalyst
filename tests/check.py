@@ -23,7 +23,7 @@ if args.libs:
 
 def route(r):
     if r.request.url == "http://localhost/index.html":
-        return r.fulfill(path=root / "FinAnalyst_v3.7.8.html")
+        return r.fulfill(path=root / "FinAnalyst_v3.7.9.html")
     name = r.request.url.split("/")[-1]
     if args.libs and name in ("xlsx.full.min.js", "jszip.min.js"):
         return r.fulfill(path=args.libs / name, content_type="application/javascript")

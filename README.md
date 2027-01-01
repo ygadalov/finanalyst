@@ -67,7 +67,7 @@ Secret key, `service_role`, пароль базы и другие секреты
 ## Материалы проекта
 
 - [Веб-страница проекта](https://ygadalov.github.io/finanalyst/)
-- [FinAnalyst — автономное приложение](https://ygadalov.github.io/finanalyst/FinAnalyst_v3.7.8.html)
+- [FinAnalyst — автономное приложение](https://ygadalov.github.io/finanalyst/FinAnalyst_v3.7.9.html)
 - [Презентация FinAnalyst](https://ygadalov.github.io/finanalyst/FinAnalyst_Presentation.html)
 - [Руководство пользователя](https://ygadalov.github.io/finanalyst/FinAnalyst_UserManual.html)
 - [Безопасность и обработка данных](https://ygadalov.github.io/finanalyst/FinAnalyst_SecurityBrief.html)
