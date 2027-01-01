@@ -91,11 +91,27 @@ python3 scripts/render_pdf.py docs/reference/FinAnalyst_TechDoc.html /tmp/FinAna
 Для выпуска с исходными шрифтами убрать `--offline` после настройки доступа к
 fonts.googleapis.com / fonts.gstatic.com либо подготовки локальных лицензированных шрифтов.
 
+## Действующая редакция методики 3.9 · Д1–Д4
+
+[Методика в reference](reference/FARM_Score_v3.9.pdf) содержит уточнения Д1–Д4.
+Исходная редакция для воспроизведения хранится в [pdf-templates](pdf-templates/FARM_Score_v3.9.pdf).
+Сценарий использует ReportLab, PyMuPDF и DejaVu Sans из раздела перевёрстки.
+Он читает исходный макет и таблицы patterns.json, применяет уточнения П3 и
+собирает пять изменённых страниц. Для проверки из корня проекта выполните
+
+```bash
+python scripts/method_d1_d4.py /tmp/FARM_v39_review.pdf
+python tests/pdf_method.py
+```
+
+Команда build_pdfs.py ниже воспроизводит исходный комплект до Д1–Д4.
+Не заменяйте её результатом действующую методику.
+
 ## Сборка трёх PDF по исходным макетам
 
 Для методики, руководства профилей и руководства для начинающих используется
 [build_pdfs.py](../scripts/build_pdfs.py). Оригинальные генераторы в репозитории
-отсутствуют. Эталонные PDF в reference обязательны для сборки. Они задают размеры,
+отсутствуют. Для исходной сборки нужны два руководства из reference и методика из pdf-templates. Они задают размеры,
 координаты, встроенные шрифты, графику, таблицы и интервалы. SHA-256 в каждом
 [текстовом исходнике](pdf-text/) защищает от подмены макета. Сохраняйте эталоны
 отдельно от результатов сборки.
@@ -146,11 +162,11 @@ build_pdfs.py с исходной пагинацией. Он сохраняет 
 и номера разделов проверяйте вручную. Исходные закладки заменяются, перенос
 интерактивных ссылок между страницами не гарантируется.
 
-Пример с четырьмя таблицами § 7.2 и исходными условиями П1–П4
+Исторический пример до Д2 с четырьмя таблицами § 7.2 и исходными условиями П1–П4. Не применять его непосредственно к действующей редакции.
 
 ```bash
 python -m pip install PyMuPDF==1.26.6 reportlab==4.4.9 fonttools==4.61.1
-python scripts/layout_pdf.py docs/reference/FARM_Score_v3.9.pdf docs/pdf-layout/patterns.json dist/patterns.pdf
+python scripts/layout_pdf.py docs/pdf-templates/FARM_Score_v3.9.pdf docs/pdf-layout/patterns.json dist/patterns.pdf
 python tests/pdf_layout.py
 ```
 
