@@ -103,6 +103,40 @@ def synthetic(page):
         raise ValueError(edges)
     print("8 boundary checks passed")
 
+    # Т2. Compare the published steps with the live tab and exercise the
+    # order of cap, Delta and grade independently of the visible year filter.
+    steps = json.loads((root / "docs/pdf-layout/score_steps.json").read_text(encoding="utf8"))
+    page.evaluate("renderMethodology()")
+    rows = page.locator("#m-score-steps tr").evaluate_all(
+        "rows => rows.map(row => Array.from(row.cells, c => c.textContent))")
+    assert rows == steps[0]["rows"]
+    assert steps[1]["note"] in page.locator("#m-calculation").text_content()
+    result = page.evaluate("""data => {
+        const c = {info:{inn:'t2'}, data};
+        for (const form of Object.values(data)) {
+            form.periods = ['2022','2025'];
+            for (const line of Object.values(form.values)) {
+                line['2022'] = line['2024'];
+                delete line['2024'];
+            }
+        }
+        for (const code of [2200,2300,2400]) data['ОФР'].values[code]['2022'] = -100;
+        data['ОДДС'].values[4100]['2022'] = -100;
+        data['Баланс'].values[1300]['2022'] = 1;
+        data['Баланс'].values[1500]['2022'] = 10000;
+        const prev = farmPrevYear(c,'2025');
+        const base = calcFarmScoreBase(c,prev,null);
+        const score = calcFarmScore(c,'2025',prev,null,{1300:0});
+        const solo = calcFarmScore(c,'2025',null,null,{1300:0});
+        return [prev,base,score.baseScore,score.delta,score.finalScore,score.grade.grade,
+                solo.delta,gradeForScore(39.99).grade,gradeForScore(42).grade];
+    }""", data)
+    prev, base, capped, delta, final, grade, solo, below, example = result
+    assert prev == '2022' and capped == 39 and solo == 0, result
+    assert delta == min(5, 0.3*(39-base)) and final == 39+delta > 40, result
+    assert (grade, below, example) == ('D', 'E', 'D'), result
+    print("T2: steps, year gap, cap before Delta and unrounded grade passed", result)
+
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=shutil.which("chromium"))
