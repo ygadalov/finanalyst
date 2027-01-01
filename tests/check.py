@@ -23,7 +23,7 @@ if args.libs:
 
 def route(r):
     if r.request.url == "http://localhost/index.html":
-        return r.fulfill(path=root / "FinAnalyst_v3.7.7.html")
+        return r.fulfill(path=root / "FinAnalyst_v3.7.8.html")
     name = r.request.url.split("/")[-1]
     if args.libs and name in ("xlsx.full.min.js", "jszip.min.js"):
         return r.fulfill(path=args.libs / name, content_type="application/javascript")
@@ -70,32 +70,15 @@ def synthetic(page):
         },
     }.items():
         data[form] = {
-            "years": ["2024", "2025"],
+            "periods": ["2024", "2025"],
             "values": {str(k): {"2024": x * 0.8, "2025": x} for k, x in lines.items()},
         }
-    rows = page.evaluate(
-        """data => [{},{2024:0,2025:0},{2024:160,2025:200},{2024:160},{2025:200}].map((v,i)=>{
- const c={info:{inn:String(i)},data};
- data['Баланс'].values[1230]=v;
- scInitState(c,'2025','2024');
- return [undefined,scOverrides(),rbScenarioOverrides(c,'2025',{})].map(o=>calcFarmScore(c,'2025','2024',undefined,o).finalScore);
- })""",
-        data,
-    )
-    for row, (fact, scenario) in zip(
-        rows,
-        [
-            (97.353667, 98.637618),
-            (97.970951, 97.970951),
-            (97.276507, 97.276507),
-            (97.437001, 98.720951),
-            (95.387618, 95.387618),
-        ],
-        strict=True,
-    ):
-        if [round(x, 6) for x in row] != [fact, scenario, scenario]:
-            raise ValueError(row)
-    print("F9 v3.7.7: 5 controls reproduced, 2 known mismatches in both paths")
+    scores = page.evaluate((root / "tests/scenario.js").read_text(), data)
+    if [round(x, 6) for x in scores] != [
+        97.353667, 97.970951, 97.276507, 97.437001, 95.387618
+    ]:
+        raise ValueError(scores)
+    print("F9: 5 cases, manual input, presets, report, reset and 16 missing lines passed")
     edges = page.evaluate(
         """data => {
    const test = (changes) => {
