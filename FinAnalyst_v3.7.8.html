@@ -8740,7 +8740,14 @@ function scFmtInput(v){ const n=Math.round(v); const neg=n<0; const s=String(Mat
 function scFmtRatio(v,u){ return v===null||v===undefined||!isFinite(v) ? '' : (u==='pct'?(v*100).toFixed(1)+'%':(Math.round(v*100)/100).toFixed(2)+'×'); }
 function scChip(code){ return `<span class="sc-chip">${code}<sub>Ф${scCodeForm(code)}</sub></span>`; }
 
-// Ф9: ноль служит базой для арифметики полей, но не заменяет пропуск в отчётности.
+// v3.7.8 FIX · Ф9 — сохранение пропусков в сценариях и отчёте.
+// В v3.7.7 при пропуске строки 1230 в обоих периодах сценарий подставлял
+// ноль за текущий год. RTR получал N=1, хотя в факте он исключался из оценки.
+// Ноль нужен для арифметики полей. Поэтому missing хранит исходные пропуски,
+// а entered отмечает ручной ввод по ним, включая явно заданный ноль.
+// scChanges передаёт движку только изменения и явный ввод. Процентные пресеты
+// сохраняют пропуски, а scRestore очищает ввод и возвращает исходное состояние.
+// Меняем только данные текущего периода. Правила FARM-Score v3.9 сохранены.
 function scReadFacts(comp, year){
     const fact = {}, missing = new Set();
     for(const code of [...SC_ALL_CODES, '1600', '4100']){
