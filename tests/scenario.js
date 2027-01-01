@@ -23,7 +23,14 @@ data => {
         const report = delta => rbScenarioOverrides(c,'2025',delta);
         const fact = farm();
         scores.push(fact.finalScore);
+        const amount = () => document.querySelector('[data-scabs="1230"]').textContent;
         const check = () => {
+            assert(amount() === String(values[2025] ?? ''), 'display '+i);
+            if (values[2025] == null) {
+                assert(!document.querySelector('[data-scinput="1230"]').placeholder, 'placeholder');
+                assert(!document.querySelector('[data-scnow="RTR"]').textContent, 'empty RTR');
+                assert(!document.querySelector('[data-scrf="RTR"]').textContent, 'empty fact');
+            }
             for (const ov of [scOverrides(), report({})]) {
                 assert(equal(fact,farm(ov)), 'FARM mismatch '+i);
                 assert(equal(calcFinancials(c,'2025','2024'),calcFinancials(c,'2025','2024',ov)), 'ratios '+i);
@@ -34,6 +41,7 @@ data => {
         enter('1200','800');
         assert(scOverrides()['1200']===800 && !('1230' in scOverrides()), 'other driver');
         enter('1230','0');
+        assert(amount()==='0','visible zero');
         if (values[2025] == null) assert(scOverrides()['1230']===0,'explicit zero');
         enter('1230','175');
         assert(scOverrides()['1230']===175,'manual');

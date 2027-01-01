@@ -8737,7 +8737,7 @@ function scFmtRub(v){ const n=Math.round(v); const neg=n<0; const s=String(Math.
 // Разрядка для редактируемых полей ручного режима — те же группы разрядов,
 // но ASCII-минус, чтобы parseFloat корректно читал отрицательные значения.
 function scFmtInput(v){ const n=Math.round(v); const neg=n<0; const s=String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'); return (neg?'-':'')+s; }
-function scFmtRatio(v,u){ return v===null||v===undefined||!isFinite(v) ? 'н/д' : (u==='pct'?(v*100).toFixed(1)+'%':(Math.round(v*100)/100).toFixed(2)+'×'); }
+function scFmtRatio(v,u){ return v===null||v===undefined||!isFinite(v) ? '' : (u==='pct'?(v*100).toFixed(1)+'%':(Math.round(v*100)/100).toFixed(2)+'×'); }
 function scChip(code){ return `<span class="sc-chip">${code}<sub>Ф${scCodeForm(code)}</sub></span>`; }
 
 // Ф9: ноль служит базой для арифметики полей, но не заменяет пропуск в отчётности.
@@ -8908,7 +8908,7 @@ function renderScenario(){
         </div>
     </div>`;
     const scHelp = [
-        ['Пропуски и нули', `«н/д» означает, что строка не раскрыта. В ручном режиме можно задать значение, в том числе 0. Сброс вернёт исходный пропуск.`],
+        ['Пропуски и нули', `Пустое поле означает, что значение отсутствует. В ручном режиме можно задать значение, в том числе 0. Сброс вернёт исходный пропуск.`],
         ['Пересчёт баланса', `Если строка 1600 раскрыта, активы (${scChip('1600')}) двигаются на изменение пассивов (Капитал + Долг) — баланс пересчитывается автоматически.`],
         ['Авто-связи (тумблеры вверху)', `При связи <b>выручки</b> её рост пропорционально тянет поступления, платежи поставщикам и прибыль (2200, 2400) — объёмный сценарий при неизменной марже. При связи <b>долга</b> проценты к уплате (2330) и платежи процентов (4123) пересчитываются пропорционально долгу.`],
         ['Что задаётся вручную', `Оборотный капитал (запасы, дебиторка) и прочие строки всегда вводятся вручную — авто-связи на них не распространяются.`],
@@ -9181,8 +9181,8 @@ function scUpdate(skipInput){
     // OCF: расчётный итог + прочие потоки
     if(SC.ocfPresent){
         const ot=document.querySelector('[data-sc-ocf-total]'), oo=document.querySelector('[data-sc-ocf-other]');
-        if(ot){ const o=scDeriveOcf(); ot.textContent=SC.missing.has('4100') ? 'н/д' : scFmtRub(o); ot.style.color=o<0?'var(--danger)':'var(--text)'; }
-        if(oo) oo.textContent=SC.missing.has('4100') ? 'н/д' : scFmtRub(SC.factOcfOther);
+        if(ot){ const o=scDeriveOcf(); ot.textContent=SC.missing.has('4100') ? '' : scFmtRub(o); ot.style.color=o<0?'var(--danger)':'var(--text)'; }
+        if(oo) oo.textContent=SC.missing.has('4100') ? '' : scFmtRub(SC.factOcfOther);
     }
 
     // driver readouts
@@ -9191,8 +9191,8 @@ function scUpdate(skipInput){
         const inp=document.querySelector(`#sc-drivers [data-scinput="${code}"]`);
         const pct=document.querySelector(`#sc-drivers [data-scpct="${code}"]`);
         const absent = SC.missing.has(code) && !SC.entered.has(code);
-        if(abs)abs.textContent=absent ? 'н/д' : scFmtRub(SC.cur[code]);
-        if(inp && code!==skipInput && document.activeElement!==inp){ if(SC.mode==='manual'){ inp.value=''; inp.placeholder=absent ? 'н/д' : scFmtInput(SC.cur[code]); inp.classList.remove('expr'); } else { inp.value=absent ? 'н/д' : scFmtInput(SC.cur[code]); } scSizeInput(inp); }
+        if(abs)abs.textContent=absent ? '' : scFmtRub(SC.cur[code]);
+        if(inp && code!==skipInput && document.activeElement!==inp){ if(SC.mode==='manual'){ inp.value=''; inp.placeholder=absent ? '' : scFmtInput(SC.cur[code]); inp.classList.remove('expr'); } else { inp.value=absent ? '' : scFmtInput(SC.cur[code]); } scSizeInput(inp); }
         if(pct){ const f=SC.fact[code]; const base=Math.abs(f); const p=(base!==0)?Math.round((SC.cur[code]-f)/base*100):null; const ptxt=(p===null)?'—':(p>999?'>+999%':(p<-999?'<−999%':((p>0?'+':'')+p+'%'))); pct.textContent=ptxt; pct.style.background=(p===null||p===0)?'#f1f5f9':(p>0?'#dbeafe':'#fee2e2'); pct.style.color=(p===null||p===0)?'var(--text-muted)':(p>0?'var(--primary-dark)':'#dc2626'); }
         // bipolar track — направление от факта по |факт| («+» всегда вправо)
         const f=SC.fact[code];
@@ -9229,7 +9229,7 @@ function scUpdate(skipInput){
             else { const up=v>fv, better=n>nFact; arr.textContent=up?'▲':'▼'; arr.style.color=Math.abs(n-nFact)<1e-6?'var(--text-muted)':(better?'var(--success)':'var(--danger)'); }
         }
         if(rn){ if(n===null){rn.textContent='';} else {const[bg,fg]=scNormChipStyle(n); rn.textContent='N='+n.toFixed(2); rn.style.background=bg; rn.style.color=fg;} }
-        if(rf)rf.textContent='факт '+scFmtRatio(fv,i.unit);
+        if(rf)rf.textContent=Number.isFinite(fv) ? 'факт '+scFmtRatio(fv,i.unit) : '';
         if(nbf){ const nn=n===null?0:n; nbf.style.width=(nn*100).toFixed(0)+'%'; nbf.style.background=nn>=0.7?'var(--success)':nn>=0.4?'var(--warning)':'var(--danger)'; }
         if(nbt){ const nf=nFact===null?0:Math.max(0,Math.min(1,nFact)); nbt.style.left=(nf*100).toFixed(0)+'%'; }
     });
