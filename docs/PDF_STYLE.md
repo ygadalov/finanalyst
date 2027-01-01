@@ -91,13 +91,13 @@ python3 scripts/render_pdf.py docs/reference/FinAnalyst_TechDoc.html /tmp/FinAna
 Для выпуска с исходными шрифтами убрать `--offline` после настройки доступа к
 fonts.googleapis.com / fonts.gstatic.com либо подготовки локальных лицензированных шрифтов.
 
-## Действующая редакция методики 3.9 · Д1–Д4
+## Действующая редакция методики 3.9 · Д1–Д4 и Т1
 
-[Методика в reference](reference/FARM_Score_v3.9.pdf) содержит уточнения Д1–Д4.
+[Методика в reference](reference/FARM_Score_v3.9.pdf) содержит уточнения Д1–Д4 и Т1.
 Исходная редакция для воспроизведения хранится в [pdf-templates](pdf-templates/FARM_Score_v3.9.pdf).
 Сценарий использует ReportLab, PyMuPDF и DejaVu Sans из раздела перевёрстки.
 Он читает исходный макет и таблицы patterns.json, применяет уточнения П3 и
-собирает пять изменённых страниц. Для проверки из корня проекта выполните
+собирает семь изменённых страниц. Модуль scripts/appendix_a.py берёт параметры А.0 из §8.2 и переносит исходные ячейки А.1–А.4 на страницы 26–27. Для проверки из корня проекта выполните
 
 ```bash
 python scripts/method_d1_d4.py /tmp/FARM_v39_review.pdf

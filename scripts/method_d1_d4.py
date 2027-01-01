@@ -9,6 +9,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Frame
 
 from layout_pdf import Layout
+from appendix_a import appendix
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / 'docs/pdf-templates/FARM_Score_v3.9.pdf'
@@ -59,19 +60,19 @@ def sections():
 def build(target):
     doc = pdf.open(TEMPLATE)
     layout = Layout(doc, FONT_DIR)
-    for number, top, bottom, blocks in sections():
+    for number, top, bottom, blocks in [*sections(), *appendix(doc, layout)]:
         page = doc[number-1]
         rect = pdf.Rect(layout.margin-1, top, page.rect.width-layout.margin+1, bottom)
         buf = BytesIO()
         canvas = Canvas(buf, pagesize=layout.size, invariant=1)
         frame = Frame(layout.margin, page.rect.height-bottom, layout.width, bottom-top, 0, 0, 0, 0)
-        story = list(layout.blocks(blocks))
+        story = blocks if number in (26, 27) else list(layout.blocks(blocks))
         frame.addFromList(story, canvas)
         if story:
             raise ValueError(f'Overflow on page {number}: {len(story)} blocks')
         canvas.save()
         layer = pdf.open(stream=buf.getvalue(), filetype='pdf')
-        if number in (20, 21, 22):
+        if number in (20, 21, 22, 26, 27):
             page.add_redact_annot(rect, fill=False)
             page.apply_redactions(graphics=1)
         page.show_pdf_page(page.rect, layer, 0)

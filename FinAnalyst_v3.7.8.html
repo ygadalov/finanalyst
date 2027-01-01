@@ -9391,22 +9391,30 @@ function renderMethodology() {
         <p style="font-size:12px;color:var(--text-muted)">D/E = отношение совокупных обязательств к СК (совместимо с декомпозицией Дюпона).</p>
         <h4>4.3. Кусочно-линейная (QR, ICR)</h4>
         <div class="meth-formula">Факт ≤ Мин → N = 0<br>Мин &lt; Факт ≤ Порог → N = 0.3 × (Факт − Мин) / (Порог − Мин)<br>Порог &lt; Факт ≤ Опт → N = 0.3 + 0.7 × (Факт − Порог) / (Опт − Порог)<br>Факт &gt; Опт → N = 1</div>
-        <h4>Параметры (универсальный профиль)</h4>
-        <div class="meth-table-wrap"><table class="meth-table">
-            <thead><tr><th>Показатель</th><th>Мин</th><th>Порог</th><th>Опт</th><th>Макс</th></tr></thead>
-            <tbody>
-                <tr><td>QR</td><td>0.4</td><td>0.7</td><td>1.0</td><td>—</td></tr>
-                <tr><td>D/E</td><td>—</td><td>—</td><td>0.8</td><td>2.5</td></tr>
-                <tr><td>ICR</td><td>1.0</td><td>1.8</td><td>3.0</td><td>—</td></tr>
-                <tr><td>EBIT mg</td><td>−5%</td><td>—</td><td>15%</td><td>—</td></tr>
-                <tr><td>ROS</td><td>−3%</td><td>—</td><td>12%</td><td>—</td></tr>
-                <tr><td>ROE</td><td>−5%</td><td>—</td><td>18%</td><td>—</td></tr>
-                <tr><td>OCF/D</td><td>0.05</td><td>—</td><td>0.30</td><td>—</td></tr>
-                <tr><td>OCF/CX</td><td>0.5</td><td>—</td><td>1.5</td><td>—</td></tr>
-                <tr><td>ATR</td><td>0.3</td><td>—</td><td>1.2</td><td>—</td></tr>
-                <tr><td>RTR</td><td>2.0</td><td>—</td><td>6.0</td><td>—</td></tr>
-            </tbody>
-        </table></div>
+        <h4>А.0. Универсальный профиль</h4>
+        <p>Профиль по умолчанию. Веса указаны до перераспределения. Прочерк означает, что параметр не применяется.</p>
+        <div class="meth-table-wrap"><table class="meth-table" id="m-universal">
+            <thead><tr><th>Код</th><th>Категория</th><th>Вес</th><th>Тип</th><th>Мин</th><th>Порог</th><th>Опт</th><th>Макс</th></tr></thead>
+            <tbody>`;
+    // v3.7.8 · Т1 — приложение А.0 всегда описывает базовый профиль.
+    // Берём значения из конфигурации, чтобы не дублировать пороги при калибровке.
+    const baseProfile = FARM_PROFILES.universal;
+    const types = {piecewise: 'Кусочно-линейная', linear: 'Линейная', inverse: 'Обратная'};
+    const pct = v => Number((v * 100).toFixed(6)) + '%';
+    for (const [key, ind] of Object.entries(baseProfile.indicators)) {
+        const format = v => {
+            if (v == null) return '—';
+            if (ind.cat === 'profitability') return pct(v).replace('-', '−');
+            return v.toLocaleString('en-US', {minimumFractionDigits: key === 'OCF/D' ? 2 : 1, maximumFractionDigits: 8, useGrouping: false});
+        };
+        const cells = [key === 'EBIT%' ? 'EBIT mg' : key, baseProfile.categories[ind.cat].name,
+            pct(ind.weight), types[ind.type], ...[ind.min, ind.threshold, ind.opt, ind.max].map(format)];
+        html += '<tr>' + cells.map(c => '<td>' + escapeHtml(c) + '</td>').join('') + '</tr>';
+    }
+    const indicatorTotal = Object.values(baseProfile.indicators).reduce((sum, i) => sum + i.weight, 0);
+    const categoryTotal = Object.values(baseProfile.categories).reduce((sum, c) => sum + c.weight, 0);
+    html += `</tbody></table></div>
+        <p>Сумма весов показателей — ${pct(indicatorTotal)}, категорий — ${pct(categoryTotal)}. В каждой категории сумма весов показателей должна совпадать с её весом. Сводные веса приведены в разделе «Профили».</p>
     </div>`;
 
     // 5. Profiles (dynamic)
