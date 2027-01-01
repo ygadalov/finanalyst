@@ -6824,7 +6824,7 @@ function calcFarmScoreBase(comp, year, profileOverride) {
 }
 
 // ── Горизонтальная шкала-линейка A–F под FARM-кольцом ──
-// Терминология по методике §8 «Шкала интерпретации»: грейд = буква (показан
+// Терминология по методике §6 «Шкала интерпретации»: грейд = буква (показан
 // в кольце), «Баллы» = числовой диапазон. Подпись чисто позиционная — без
 // направленности, т.к. расчёта тренда в модели нет.
 function buildFarmScaleBar(score, grade) {
@@ -6923,7 +6923,7 @@ function renderFarmScore(comp) {
         </div>
         <div class="farm-info">
             <h3 style="color:${g.color}">FARM-Score: ${farm.finalScore.toFixed(1)} баллов</h3>
-            ${negCapital ? `<div class="neg-capital-badge" title="Методика §4.3: при отрицательном собственном капитале (стр.1300≤0) D/E и ROE не рассчитываются, а итоговый балл ограничен потолком 39 (категория E)."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Отрицательный капитал · потолок E</div>` : ''}
+            ${negCapital ? `<div class="neg-capital-badge" title="Методика §5.1–5.2. При стр. 1300 ≤ 0 базовый балл ограничен 39 до Delta. Итоговый балл может быть выше."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Капитал ≤ 0 · база ≤ 39</div>` : ''}
             <div class="farm-desc">${g.desc}</div>
             <div class="farm-rec" style="background:${g.bg};color:${g.color};border:1px solid ${g.color}20">
                 <strong>Рекомендации:</strong> ${g.rec}
@@ -7971,7 +7971,7 @@ function renderCompare() {
                 </div>
                 ${gr ? `<div class="compare-badge" style="background:${gr.bg};color:${gr.color}">${gr.grade} ${cd.farmResult.finalScore.toFixed(0)}</div>` : '<div class="compare-badge" style="background:#f1f5f9;color:#94a3b8">—</div>'}
             </div>
-            ${negCap ? '<div class="cmp-warn-row"><span class="cmp-neg-cap" tabindex="0" role="button" aria-label="Отрицательный капитал"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Отриц. капитал<span class="sc-tip"><b>Отрицательный капитал.</b> Собственный капитал ≤ 0 (стр.1300≤0): D/E и ROE не рассчитываются, итоговый балл ограничен потолком E (методика §4.3).</span></span></div>' : ''}`;
+            ${negCap ? '<div class="cmp-warn-row"><span class="cmp-neg-cap" tabindex="0" role="button" aria-label="Отрицательный капитал"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Капитал ≤ 0<span class="sc-tip"><b>Нулевой или отрицательный капитал.</b> При стр. 1300 ≤ 0 базовый балл ограничен 39 до Delta (§5.1–5.2). Итог может быть выше.</span></span></div>' : ''}`;
 
         // Полный состав FARM, сгруппированный по категориям (ключевой показатель + разворот «показать все»)
         const groups = cmpFarmGroups();
@@ -9306,16 +9306,19 @@ function renderMethodology() {
     // TOC + PDF export button
     html += `<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px">
         <div class="meth-toc" style="flex:1;margin-bottom:0">
-            <a href="javascript:void(0)" data-scroll="m-overview">Обзор</a>
-            <a href="javascript:void(0)" data-scroll="m-indicators">Показатели</a>
-            <a href="javascript:void(0)" data-scroll="m-formulas">Формулы</a>
-            <a href="javascript:void(0)" data-scroll="m-normalization">Нормализация</a>
-            <a href="javascript:void(0)" data-scroll="m-profiles">Профили</a>
-            <a href="javascript:void(0)" data-scroll="m-calculation">Расчёт балла</a>
-            <a href="javascript:void(0)" data-scroll="m-delta">Delta</a>
-            <a href="javascript:void(0)" data-scroll="m-scale">Шкала</a>
-            <a href="javascript:void(0)" data-scroll="m-boundary">Граничные условия</a>
-            <a href="javascript:void(0)" data-scroll="m-recommendations">Рекомендации</a>
+            <a href="javascript:void(0)" data-scroll="m-overview">1. Обзор</a>
+            <a href="javascript:void(0)" data-scroll="m-indicators">2. Архитектура</a>
+            <a href="javascript:void(0)" data-scroll="m-profiles">2.3. Профили</a>
+            <a href="javascript:void(0)" data-scroll="m-formulas">3. Формулы</a>
+            <a href="javascript:void(0)" data-scroll="m-normalization">4. Нормализация</a>
+            <a href="javascript:void(0)" data-scroll="m-boundary">4.3. Граничные условия</a>
+            <a href="javascript:void(0)" data-scroll="m-calculation">5. Расчёт балла</a>
+            <a href="javascript:void(0)" data-scroll="m-delta">5.2. Delta</a>
+            <a href="javascript:void(0)" data-scroll="m-scale">6. Шкала</a>
+            <a href="javascript:void(0)" data-scroll="m-recommendations">7. Рекомендации</a>
+            <a href="javascript:void(0)" data-scroll="m-example">8. Пример</a>
+            <a href="javascript:void(0)" data-scroll="m-validation">9. Валидация</a>
+            <a href="javascript:void(0)" data-scroll="m-appendices">10. Приложения</a>
             <a href="javascript:void(0)" data-scroll="m-dashboard">Навигация по вкладкам</a>
         </div>
         <button class="btn-meth-export" data-action="export-meth-pdf" id="btn-meth-pdf">
@@ -9328,7 +9331,7 @@ function renderMethodology() {
         <h3>1. Общие положения</h3>
         <p><strong>FARM-Score</strong> (Financial Assessment & Risk Model) — универсальная модель комплексной оценки финансового состояния компаний на основе данных регламентированной бухгалтерской отчётности. Модель формирует интегральный балл от 0 до 100, отражающий совокупное финансовое здоровье компании.</p>
         <p>Модель применима к компаниям любых отраслей реального сектора экономики. Отраслевая специфика учитывается через систему отраслевых профилей — наборов оптимальных значений и весов.</p>
-        <h4>Области применения</h4>
+        <h4>1.1. Назначение и область применения</h4>
         <ul>
             <li>Внутренний финансовый анализ и мониторинг</li>
             <li>Кредитный скоринг и оценка заёмщиков</li>
@@ -9336,13 +9339,43 @@ function renderMethodology() {
             <li>Сравнительный (бенчмаркинговый) анализ в рамках отрасли</li>
             <li>Мониторинг контрагентов и управление кредитным портфелем</li>
         </ul>
-        <h4>Архитектура</h4>
-        <p>Взвешенная интегральная оценка <strong>10 финансовых показателей</strong> из 5 категорий. Принципы: нормализация к [0;1], взвешивание по профилю, delta-корректировка, адаптивное перераспределение весов.</p>
+        <h4>1.2. Нормативная база</h4>
+        <p>Источники данных — бухгалтерская отчётность по РСБУ и соответствия строк МСФО из приложения Б. Перечень нормативных документов приведён в §1.2 PDF.</p>
     </div>`;
 
-    // 2. Indicators
+    // Т3 · Нумерация по PDF FARM-Score v3.9. Сохраняем прежние якоря оглавления.
     html += `<div class="meth-section" id="m-indicators">
-        <h3>2. Показатели</h3>
+        <h3>2. Архитектура модели</h3>
+        <h4>2.1. Категории и веса</h4>
+        <p>Взвешенная интегральная оценка <strong>10 финансовых показателей</strong> из 5 категорий. Принципы: нормализация к [0;1], взвешивание по профилю, delta-корректировка, адаптивное перераспределение весов.</p>
+        <p>Категории универсального профиля и их веса приведены в первом столбце значений таблицы §2.3.</p>
+        <h4>2.2. Критерии отбора показателей</h4>
+        <p>Каждый показатель должен давать уникальную информацию, охватывать одно из пяти измерений финансового здоровья и допускать однозначный расчёт по данным отчётности.</p>
+        <h4 id="m-profiles">2.3. Отраслевые профили</h4>
+        <p>Профиль — набор параметров (веса, оптимумы, пороги), адаптированных к отрасли. Переключение профиля не меняет формулы — только числовые параметры.</p>
+        <div class="meth-table-wrap"><table class="meth-table"><thead><tr><th>Категория</th>`;
+    Object.values(FARM_PROFILES).forEach(p => { html += `<th>${escapeHtml(p.name)}</th>`; });
+    html += '</tr></thead><tbody>';
+    const catKeys = Object.keys(FARM_PROFILES.universal.categories);
+    catKeys.forEach(ck => {
+        html += `<tr><td>${FARM_PROFILES.universal.categories[ck].name}</td>`;
+        Object.values(FARM_PROFILES).forEach(p => { html += `<td>${(p.categories[ck].weight * 100).toFixed(0)}%</td>`; });
+        html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+    html += `<h4>Веса показателей</h4><div class="meth-table-wrap"><table class="meth-table"><thead><tr><th>Показатель</th><th>Категория</th>`;
+    Object.values(FARM_PROFILES).forEach(p => { html += `<th>${escapeHtml(p.name)}</th>`; });
+    html += '</tr></thead><tbody>';
+    FARM_INDICATORS.forEach(ind => {
+        html += `<tr><td>${ind.key}</td><td style="font-family:'Manrope',sans-serif;font-weight:400;font-size:11px;color:var(--text-muted)">${FARM_PROFILES.universal.categories[ind.cat]?.name || ind.cat}</td>`;
+        Object.keys(FARM_PROFILES).forEach(pk => {
+            const w = FARM_PROFILES[pk].indicators?.[ind.key]?.weight || ind.weight;
+            html += `<td>${(w * 100).toFixed(0)}%</td>`;
+        });
+        html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+    html += `<h4>2.4. Полный перечень показателей</h4>
         <div class="meth-table-wrap"><table class="meth-table">
             <thead><tr><th>№</th><th>Категория</th><th>Показатель</th><th>Аббр.</th><th>Тип</th><th>Вес</th><th>Источник</th></tr></thead>
             <tbody>
@@ -9363,7 +9396,7 @@ function renderMethodology() {
 
     // 3. Formulas
     html += `<div class="meth-section" id="m-formulas">
-        <h3>3. Формулы расчёта (коды РСБУ)</h3>
+        <h3>3. Формулы расчёта показателей (коды РСБУ)</h3>
         <p>Обозначения: <code>Ф1</code> — Бухгалтерский баланс, <code>Ф2</code> — ОФР, <code>Ф4</code> — ОДДС.</p>
         <h4>3.1. Ликвидность</h4>
         <div class="meth-formula">QR = (стр. 1200<sub>Ф1</sub> − стр. 1210<sub>Ф1</sub>) / стр. 1500<sub>Ф1</sub></div>
@@ -9390,14 +9423,161 @@ function renderMethodology() {
 
     // 4. Normalization
     html += `<div class="meth-section" id="m-normalization">
-        <h3>4. Нормализация</h3>
-        <h4>4.1. Стандартная линейная (прямые показатели)</h4>
+        <h3>4. Методика нормализации</h3>
+        <h4>4.1. Стандартная линейная нормализация</h4>
+        <p>Прямые показатели</p>
         <div class="meth-formula">N = min( (Факт − Мин) / (Опт − Мин) ; 1 )<br>Факт ≤ Мин → N = 0 &nbsp;|&nbsp; Факт ≥ Опт → N = 1</div>
-        <h4>4.2. Обратная (D/E)</h4>
+        <p>Обратная нормализация (D/E)</p>
         <div class="meth-formula">N = min( max( 1 − (Факт − Опт) / (Макс − Опт) ; 0 ) ; 1 )<br>Факт ≤ Опт → N = 1 &nbsp;|&nbsp; Факт ≥ Макс → N = 0</div>
         <p style="font-size:12px;color:var(--text-muted)">D/E = отношение совокупных обязательств к СК (совместимо с декомпозицией Дюпона).</p>
-        <h4>4.3. Кусочно-линейная (QR, ICR)</h4>
+        <h4>4.2. Кусочно-линейная (QR, ICR)</h4>
         <div class="meth-formula">Факт ≤ Мин → N = 0<br>Мин &lt; Факт ≤ Порог → N = 0.3 × (Факт − Мин) / (Порог − Мин)<br>Порог &lt; Факт ≤ Опт → N = 0.3 + 0.7 × (Факт − Порог) / (Опт − Порог)<br>Факт &gt; Опт → N = 1</div>
+        <h4>Достаточность данных за период</h4>
+        <p>Перед расчётом проверьте два условия. В сценарии учитываются введённые значения строк.</p>
+        <p><strong>1. Валюта баланса.</strong> Используется стр. 1600. Только при её отсутствии складываются стр. 1100 и 1200. Если раскрыта одна из них, второе слагаемое принимается равным нулю. Если обе отсутствуют, используется стр. 1700. При нулевом результате перехода к следующему источнику нет. Если валюта баланса отсутствует или равна нулю, период не оценивается.</p>
+        <p><strong>2. Признаки деятельности.</strong> Достаточно одного ненулевого значения любого знака по строкам 2110, 2300, 2400 (ОФР) или 4100, 4200, 4300 (ОДДС). Если все шесть отсутствуют или равны нулю, период не оценивается.</p>
+        <p>При отказе от оценки балл, грейд и рекомендации за этот период не формируются.</p>
+        <h4 id="m-boundary">4.3. Граничные условия и обработка аномалий</h4>
+        <div class="meth-table-wrap"><table class="meth-table"><thead><tr><th style="min-width:220px">Условие</th><th style="text-align:left">Действие</th></tr></thead><tbody>
+            <tr><td>стр.1300 ≤ 0 (отрицат. СК)</td><td style="text-align:left">D/E: N=0. Для ROE проверяется средний капитал. Базовый балл ограничен 39 до Delta (§5.1).</td></tr>
+            <tr><td>D/E &lt; 0 (любая причина)</td><td style="text-align:left">N=0 (аномалия, не подлежит нормализации)</td></tr>
+            <tr><td>стр.2400 &lt; 0 и стр.1300 &lt; 0</td><td style="text-align:left">ROE: N=0 (ложноположительный «минус на минус»)</td></tr>
+            <tr><td>стр.2400 &lt; 0 (чистый убыток)</td><td style="text-align:left">ROS, ROE: отрицательные значения допустимы, нормализуются штатно (min сдвинут в отрицательную область)</td></tr>
+            <tr><td>стр.2200 &lt; 0 (убыток от продаж)</td><td style="text-align:left">EBIT margin: отрицательные значения допустимы, нормализуются штатно (min = −5%)</td></tr>
+            <tr><td>стр.2200 ≤ 0</td><td style="text-align:left">ICR: N=0 (прибыль от продаж не покрывает проценты)</td></tr>
+            <tr><td>стр.2110 = 0 (нулевая выручка)</td><td style="text-align:left">EBIT mg, ROS, ATR, RTR — пропуск, веса перераспред.</td></tr>
+            <tr><td>стр.2330 = 0 (нет %% расходов)</td><td style="text-align:left">ICR → N=1.0</td></tr>
+            <tr><td>CAPEX = 0</td><td style="text-align:left">OCF/CAPEX → N=1.0</td></tr>
+            <tr><td>ср.ДЗ (стр.1230) = 0</td><td style="text-align:left">RTR → N=1.0</td></tr>
+            <tr><td>стр.4100 &lt; 0 (отрицат. OCF)</td><td style="text-align:left">OCF/D → N=0, OCF/CAPEX → N=0</td></tr>
+            <tr><td>стр.1500 = 0 (нет КО)</td><td style="text-align:left">QR → N=1.0</td></tr>
+            <tr><td>Числитель и знаменатель &lt; 0</td><td style="text-align:left">N=0 (ложноположительный результат деления)</td></tr>
+        </tbody></table></div>
+        <h4>4.3.1. Исключение граничных показателей</h4>
+        <p>Показатель с граничным N = 0 получает отдельную рекомендацию. Он исключается из паттернов, индивидуальных триггеров и подсчёта рисков (§7).</p>
+        <h4>4.4. Порядок перераспределения весов</h4>
+        <p>При пропуске показателя вес перераспределяется: сначала внутри категории, при выпадении всей категории — между оставшимися. Контроль: Σ весов = 100%.</p></div>`;
+
+    // v3.7.8 · Т2 — порядок v3.9. Сверка с PDF и calcFarmScore в тестах.
+    html += `<div class="meth-section" id="m-calculation">
+        <h3>5. Расчёт интегрального балла FARM-Score</h3>
+        <h4>5.1. Формула интегрального балла</h4>
+        <div class="meth-formula">FARM-Score<sub>base</sub> = ( Σ N<sub>i</sub> × W<sub>i</sub> ) × 100</div>
+        <p>N<sub>i</sub> — нормализованное значение от 0 до 1, W<sub>i</sub> — скорректированный вес в долях единицы. При стр. 1300 ≤ 0 базовый балл ограничен 39.</p>
+        <div class="meth-table-wrap"><table class="meth-table" id="m-score-steps">
+            <thead><tr><th style="text-align:left">Шаг</th><th style="text-align:left">Порядок расчёта FARM-Score v3.9</th></tr></thead><tbody>
+            <tr><td style="text-align:left">0. Допуск</td><td style="text-align:left">Проверьте валюту баланса и признаки деятельности. При недостатке данных остановите расчёт. Балл и грейд не присваиваются.</td></tr>
+            <tr><td style="text-align:left">1. Показатели</td><td style="text-align:left">Выберите профиль и рассчитайте показатели. Для ROE, ATR и RTR используйте средние остатки. Если нет начального остатка или валюта баланса на начало нулевая либо не раскрыта, используйте конечный остаток.</td></tr>
+            <tr><td style="text-align:left">2. Нормализация</td><td style="text-align:left">Примените граничные условия. Для остальных значений рассчитайте N по профилю. Исключите пропуски без установленного правила. Граничные N = 0 и N = 1 остаются в расчёте.</td></tr>
+            <tr><td style="text-align:left">3. Веса</td><td style="text-align:left">Распределите вес пропусков пропорционально весам внутри категории. Вес полностью выпавшей категории распределите между оставшимися категориями. Сумма скорректированных весов равна 100%.</td></tr>
+            <tr><td style="text-align:left">4. Базовый балл</td><td style="text-align:left">Умножьте сумму произведений N и скорректированных весов на 100. Если капитал на конец периода (стр. 1300) ≤ 0, ограничьте базовый балл 39 баллами до расчёта Delta.</td></tr>
+            <tr><td style="text-align:left">5. База сравнения</td><td style="text-align:left">Возьмите ближайший более ранний загруженный год независимо от фильтра. Повторите шаги 0–4 в том же профиле. Для этой базы используйте конечные остатки без усреднения с ещё более ранним годом.</td></tr>
+            <tr><td style="text-align:left">6. Поправка Delta</td><td style="text-align:left">Умножьте разность текущей и предыдущей баз на 0.3. Ограничьте поправку диапазоном от −5 до +5 баллов. Если предыдущего периода нет или он не прошёл проверку, Delta = 0.</td></tr>
+            <tr><td style="text-align:left">7. Итог и грейд</td><td style="text-align:left">Прибавьте Delta к текущей базе и ограничьте результат диапазоном от 0 до 100. Определите грейд по нижней границе шкалы до округления. Повторно потолок 39 не применяется.</td></tr>
+        </tbody></table></div>
+        <p>Пример. При нулевом капитале взвешенная оценка 46 ограничивается до 39. Если предыдущая база равна 29, то Delta = 0.3 × (39 − 29) = +3. Итог равен 42 баллам, грейд D.</p>
+        <h4 id="m-delta">5.2. Динамический модуль (Delta-корректировка)</h4>
+        <div class="meth-formula">Delta = 0.3 × (Score<sub>base</sub>(t) − Score<sub>base</sub>(t−1)) &nbsp;|&nbsp; |Delta| ≤ 5<br><br><strong>FARM-Score<sub>final</sub> = Score<sub>base</sub> + Delta</strong> &nbsp;∈ [0; 100]</div>
+        <p>Здесь t−1 — ближайший более ранний загруженный год. При отсутствии пригодной базы Delta = 0. Круговая диаграмма — финальный балл; таблица — base.</p>
+    </div>`;
+
+    // 6. Scale
+    html += `<div class="meth-section" id="m-scale">
+        <h3>6. Шкала интерпретации</h3>
+        <div class="meth-table-wrap"><table class="meth-table"><thead><tr><th>Грейд</th><th>Баллы</th><th>Описание</th><th style="text-align:left">Рекомендации</th></tr></thead><tbody>`;
+    FARM_SCALE.forEach(s => {
+        html += `<tr><td><span class="meth-grade-badge" style="background:${s.bg};color:${s.color}">${s.grade}</span></td>
+            <td>${s.min}–${s.max}</td><td style="text-align:left">${s.label}. ${s.desc}</td>
+            <td style="text-align:left;font-size:11px;color:var(--text-muted)">${s.rec}</td></tr>`;
+    });
+    html += '</tbody></table></div></div>';
+
+    // 7. Recommendation system
+    html += `<div class="meth-section" id="m-recommendations">
+        <h3>7. Система рекомендаций</h3>
+        <p>Три уровня: рекомендации по граничным условиям, триггерные рекомендации по показателям и комбинированные паттерны.</p>
+        <h4>7.1. Триггерные рекомендации по показателям</h4>
+        <h4>7.1.1. Рекомендации по граничным условиям</h4>
+        <p>Если показателю присвоено N=0 вследствие граничного условия (а не нормализации), он получает статус «граничный». Граничные показатели не участвуют в проверке паттернов, не активируют триггеры и не учитываются при подсчёте показателей в зоне риска. Вместо этого формируется специальная рекомендация с приоритетом «Критический».</p>
+        <div class="meth-table-wrap"><table class="meth-table"><thead><tr><th>Условие</th><th>Показатели</th><th style="text-align:left">Действие</th></tr></thead><tbody>
+            <tr><td>стр.1300 ≤ 0</td><td>D/E, ROE</td><td style="text-align:left">N=0 (граничное). Балл ≤ 39 (кат. E). Докапитализация, реструктуризация долга, оценка банкротства (ФЗ-127)</td></tr>
+            <tr><td>стр.2400 &lt; 0 и стр.1300 &lt; 0</td><td>ROE</td><td style="text-align:left">Ложноположительный ROE. Оценить темп нарастания убытков</td></tr>
+            <tr><td>стр.2110 = 0</td><td>EBIT mg, ROS, ATR, RTR</td><td style="text-align:left">Показатели не рассчитываются, веса перераспределяются</td></tr>
+        </tbody></table></div>
+        <h4>7.1.2. Триггерные рекомендации</h4>
+        <p>Пороги: <strong>зона внимания</strong> (N &lt; 0.50), <strong>зона риска</strong> (N &lt; 0.30), <strong>зона убытка</strong> (N &lt; 0.15, только для EBIT mg, ROS, ROE). Для ATR и RTR предусмотрено только «Внимание». QR, D/E, ICR, OCF/D и OCF/CX имеют зоны «Риск» и «Внимание».</p>
+        <p>Применяется первая подходящая зона в порядке «Убыток», «Риск», «Внимание». Внутри зоны рекомендации сортируются по убыванию скорректированного веса.</p>
+        <div class="meth-table-wrap"><table class="meth-table" id="m-triggers"><thead><tr><th>Показатель</th><th>Зона</th><th style="text-align:left">Диагноз</th></tr></thead><tbody>
+            <tr><td>QR</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">Ликвидные ОА недостаточны для покрытия КО</td></tr>
+            <tr><td>QR</td><td style="color:var(--danger)">N&lt;0.30</td><td style="text-align:left">Угроза кассового разрыва</td></tr>
+            <tr><td>D/E</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">Высокая долговая нагрузка</td></tr>
+            <tr><td>D/E</td><td style="color:var(--danger)">N&lt;0.30</td><td style="text-align:left">Критическая долговая нагрузка, риск нарушения ковенантов</td></tr>
+            <tr><td>ICR</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">Прибыль слабо покрывает процентные расходы</td></tr>
+            <tr><td>ICR</td><td style="color:var(--danger)">N&lt;0.30</td><td style="text-align:left">Прибыль едва покрывает проценты, любое ухудшение → дефолт</td></tr>
+            <tr><td>EBIT mg</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">Низкая операционная маржинальность</td></tr>
+            <tr><td>EBIT mg</td><td style="color:var(--danger)">N&lt;0.30</td><td style="text-align:left">Деятельность на грани убыточности</td></tr>
+            <tr><td>EBIT mg</td><td style="color:var(--danger);font-weight:700">N&lt;0.15</td><td style="text-align:left">Операционный убыток (стр.2200 &lt; 0). Каждый день работы увеличивает потери</td></tr>
+            <tr><td>ROS</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">Низкая чистая маржинальность</td></tr>
+            <tr><td>ROS</td><td style="color:var(--danger)">N&lt;0.30</td><td style="text-align:left">Чистая прибыль близка к нулю или отрицательна</td></tr>
+            <tr><td>ROS</td><td style="color:var(--danger);font-weight:700">N&lt;0.15</td><td style="text-align:left">Чистый убыток (стр.2400 &lt; 0). СК сокращается с каждым периодом</td></tr>
+            <tr><td>ROE</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">Недостаточная отдача на собственный капитал</td></tr>
+            <tr><td>ROE</td><td style="color:var(--danger)">N&lt;0.30</td><td style="text-align:left">ROE значительно ниже стоимости капитала, бизнес разрушает стоимость</td></tr>
+            <tr><td>ROE</td><td style="color:var(--danger);font-weight:700">N&lt;0.15</td><td style="text-align:left">ROE отрицательный при положительном СК. Эрозия собственного капитала</td></tr>
+            <tr><td>OCF/D</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">OCF покрывает менее половины оптимальной доли обязательств</td></tr>
+            <tr><td>OCF/D</td><td style="color:var(--danger)">N&lt;0.30</td><td style="text-align:left">OCF критически мал, высокий риск неспособности обслуживать долг</td></tr>
+            <tr><td>OCF/CX</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">OCF не покрывает инвестиции, CAPEX финансируется долгом</td></tr>
+            <tr><td>OCF/CX</td><td style="color:var(--danger);font-weight:700">N&lt;0.30</td><td style="text-align:left">Хронический дефицит операционного потока для покрытия инвестиций</td></tr>
+            <tr><td>ATR</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">Активы генерируют недостаточно выручки</td></tr>
+            <tr><td>RTR</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">ДЗ оборачивается медленно, деньги заморожены</td></tr>
+        </tbody></table></div>
+        <h4>7.2. Комбинированные паттерны</h4>
+        <p>Должны выполняться все условия строки. По умолчанию требуется N &lt; 0.50, исключения указаны явно. Показатели с граничным N = 0 исключаются. П3 требует фактической ROS &gt; 0 и не активируется без ROS. Он заменяет только рекомендации по OCF/D и OCF/CX. Триггер ROS сохраняется, если его не заменил другой паттерн.</p>
+        <div class="meth-table-wrap"><table class="meth-table"><thead><tr><th>Паттерн</th><th>Условия активации</th><th style="text-align:left">Диагноз</th></tr></thead><tbody>
+            <tr><td style="font-weight:700">П1. Кассовый разрыв</td><td>QR + D/E + OCF/D</td><td style="text-align:left">Предбанкротная ситуация: нет ликвидности, высокий долг, слабый OCF</td></tr>
+            <tr><td style="font-weight:700">П2. Операц. неэффективность</td><td>EBIT mg + ROS + ATR</td><td style="text-align:left">Бизнес-модель не генерирует прибыль, активы не работают</td></tr>
+            <tr><td style="font-weight:700">П3. «Бумажная прибыль»</td><td>ROS &gt; 0, N(OCF/D) &lt; 0.50, N(OCF/CX) &lt; 0.50</td><td style="text-align:left">Прибыль есть, но денежный поток слабый</td></tr>
+            <tr><td style="font-weight:700">П4. Инвестиц. ловушка</td><td>OCF/CX + D/E + ATR</td><td style="text-align:left">Инвестиции за счёт долга без отдачи от новых активов</td></tr>
+            <tr><td style="font-weight:700">П5. Заморозка оборотного капитала</td><td>QR + RTR + OCF/D</td><td style="text-align:left">Деньги заморожены в ДЗ, ликвидность страдает</td></tr>
+            <tr><td style="font-weight:700">П6. Долговая спираль</td><td>D/E + ICR</td><td style="text-align:left">Долг высок + прибыль не покрывает проценты</td></tr>
+            <tr><td style="font-weight:700">П7. Цикличное падение маржи</td><td>EBIT mg + ROS + ROE (при OCF/D ≥ 0.50)</td><td style="text-align:left">Рентабельность упала, но кэш сохраняется</td></tr>
+            <tr><td style="font-weight:700">П8. Агрессивный рост</td><td>RTR + ROS + QR (при ATR ≥ 0.50)</td><td style="text-align:left">Выручка растёт за счёт отсрочек и заниженных цен</td></tr>
+        </tbody></table></div>
+        <h4>7.3. Алгоритм формирования отчёта с рекомендациями</h4>
+        <p>После расчёта балла и грейда проверьте граничные условия, паттерны и индивидуальные триггеры. Для общего приоритета выбирается первое подходящее правило сверху вниз. Подсчёт включает все неграничные показатели, в том числе ATR, RTR и показатели активных паттернов.</p>
+        <div class="meth-table-wrap"><table class="meth-table"><thead><tr><th>Приоритет</th><th>Условие</th><th style="text-align:left">Маркировка</th></tr></thead><tbody>
+            <tr><td style="color:var(--danger);font-weight:700">Критический</td><td>П1 или N &lt; 0.15 у EBIT mg / ROS / ROE (зона убытка) или граничная рекомендация</td><td style="text-align:left">Немедленное действие</td></tr>
+            <tr><td style="color:var(--warning);font-weight:700">Высокий</td><td>П2–П8 или N &lt; 0.30 у 2+ показ.</td><td style="text-align:left">План действий — 30 дней</td></tr>
+            <tr><td style="font-weight:700">Средний</td><td>N &lt; 0.50 хотя бы у одного показателя</td><td style="text-align:left">Квартальный план</td></tr>
+            <tr><td style="color:var(--text-muted)">Информационный</td><td>Остальные случаи</td><td style="text-align:left">Мониторинг при 0.50 ≤ N &lt; 0.70. При всех N ≥ 0.70 список пуст</td></tr>
+        </tbody></table></div>
+    </div>`;
+
+    // 8–9. Краткое изложение примера и правил проверки из PDF.
+    html += `<div class="meth-section" id="m-example">
+        <h3>8. Пример расчёта</h3>
+        <h4>8.1. Исходные данные</h4>
+        <p>В примере на стр. 23–24 PDF у условной компании QR = 0.85. Базовый балл предыдущего периода — 68.00.</p>
+        <h4>8.2. Параметры нормализации</h4>
+        <p>Универсальный профиль (А.0). Для QR минимум равен 0.4, порог — 0.7, оптимум — 1.0, вес — 10%.</p>
+        <h4>8.3. Расчёт нормализованных значений</h4>
+        <p>QR выше порога, поэтому используем вторую часть формулы §4.2. Вклад QR составляет 6.50 балла.</p>
+        <div class="meth-formula">N = 0.3 + 0.7 × (0.85 − 0.7) / (1.0 − 0.7) = 0.65</div>
+        <h4>8.4. Итоговый балл</h4>
+        <p>По округлённым значениям примера в PDF сумма вкладов десяти показателей равна 78.25 балла. Delta ≈ +3.08. Итог — 81.33 балла, грейд B.</p>
+    </div>
+    <div class="meth-section" id="m-validation">
+        <h3>9. Калибровка и валидация</h3>
+        <h4>9.1. Требования к выборке</h4>
+        <p>Не менее 15 компаний одного профиля за три года или более. Рекомендуемый горизонт — пять лет. Включите 2–3 компании с известными финансовыми трудностями.</p>
+        <h4>9.2. Метрики валидации</h4>
+        <p>Проверяют долю верных классификаций A–F, способность ранжировать риск (Gini ≥ 0.5) и стабильность среднего балла (отклонение между периодами ≤ 10%).</p>
+        <h4>9.3. Периодичность пересмотра</h4>
+        <p>Плановый пересмотр проводят ежегодно, внеплановый — при изменении ключевой ставки более чем на 300 базисных пунктов или отраслевом шоке. Результаты фиксируют в протоколе.</p>
+    </div>`;
+
+    // 10. Приложения
+    html += `<div class="meth-section" id="m-appendices">
+        <h3>10. Приложения</h3>
         <h4>А.0. Универсальный профиль</h4>
         <p>Профиль по умолчанию. Веса указаны до перераспределения. Прочерк означает, что параметр не применяется.</p>
         <div class="meth-table-wrap"><table class="meth-table" id="m-universal">
@@ -9421,162 +9601,16 @@ function renderMethodology() {
     const indicatorTotal = Object.values(baseProfile.indicators).reduce((sum, i) => sum + i.weight, 0);
     const categoryTotal = Object.values(baseProfile.categories).reduce((sum, c) => sum + c.weight, 0);
     html += `</tbody></table></div>
-        <p>Сумма весов показателей — ${pct(indicatorTotal)}, категорий — ${pct(categoryTotal)}. В каждой категории сумма весов показателей должна совпадать с её весом. Сводные веса приведены в разделе «Профили».</p>
+        <p>Сумма весов показателей — ${pct(indicatorTotal)}, категорий — ${pct(categoryTotal)}. В каждой категории сумма весов показателей должна совпадать с её весом. Сводные веса приведены в §2.3.</p>
+        <h4>А.1–А.4. Отраслевые профили</h4>
+        <p>Пороговые значения и веса для транспорта, торговли, ИТ и капиталоёмких отраслей приведены на стр. 26–27 PDF. Сравнение весов доступно в §2.3 этой вкладки.</p>
+        <h4>Приложения Б и В</h4>
+        <p>На стр. 28 PDF приведены соответствия строк РСБУ и МСФО и сводная карта источников данных.</p>
     </div>`;
 
-    // 5. Profiles (dynamic)
-    html += `<div class="meth-section" id="m-profiles">
-        <h3>5. Отраслевые профили</h3>
-        <p>Профиль — набор параметров (веса, оптимумы, пороги), адаптированных к отрасли. Переключение профиля не меняет формулы — только числовые параметры.</p>
-        <div class="meth-table-wrap"><table class="meth-table"><thead><tr><th>Категория</th>`;
-    Object.values(FARM_PROFILES).forEach(p => { html += `<th>${escapeHtml(p.name)}</th>`; });
-    html += '</tr></thead><tbody>';
-    const catKeys = Object.keys(FARM_PROFILES.universal.categories);
-    catKeys.forEach(ck => {
-        html += `<tr><td>${FARM_PROFILES.universal.categories[ck].name}</td>`;
-        Object.values(FARM_PROFILES).forEach(p => { html += `<td>${(p.categories[ck].weight * 100).toFixed(0)}%</td>`; });
-        html += '</tr>';
-    });
-    html += '</tbody></table></div>';
-    html += `<h4>Веса показателей</h4><div class="meth-table-wrap"><table class="meth-table"><thead><tr><th>Показатель</th><th>Категория</th>`;
-    Object.values(FARM_PROFILES).forEach(p => { html += `<th>${escapeHtml(p.name)}</th>`; });
-    html += '</tr></thead><tbody>';
-    FARM_INDICATORS.forEach(ind => {
-        html += `<tr><td>${ind.key}</td><td style="font-family:'Manrope',sans-serif;font-weight:400;font-size:11px;color:var(--text-muted)">${FARM_PROFILES.universal.categories[ind.cat]?.name || ind.cat}</td>`;
-        Object.keys(FARM_PROFILES).forEach(pk => {
-            const w = FARM_PROFILES[pk].indicators?.[ind.key]?.weight || ind.weight;
-            html += `<td>${(w * 100).toFixed(0)}%</td>`;
-        });
-        html += '</tr>';
-    });
-    html += '</tbody></table></div>';
-    html += `<p>При пропуске показателя вес перераспределяется: сначала внутри категории, при выпадении всей категории — между оставшимися. Контроль: Σ весов = 100%.</p></div>`;
-
-    // v3.7.8 · Т2 — порядок v3.9. Сверка с PDF и calcFarmScore в тестах.
-    html += `<div class="meth-section" id="m-calculation">
-        <h3>6. Расчёт интегрального балла</h3>
-        <div class="meth-formula">FARM-Score<sub>base</sub> = ( Σ N<sub>i</sub> × W<sub>i</sub> ) × 100</div>
-        <p>N<sub>i</sub> — нормализованное значение от 0 до 1, W<sub>i</sub> — скорректированный вес в долях единицы. При стр. 1300 ≤ 0 базовый балл ограничен 39.</p>
-        <div class="meth-table-wrap"><table class="meth-table" id="m-score-steps">
-            <thead><tr><th style="text-align:left">Шаг</th><th style="text-align:left">Порядок расчёта FARM-Score v3.9</th></tr></thead><tbody>
-            <tr><td style="text-align:left">0. Допуск</td><td style="text-align:left">Проверьте валюту баланса и признаки деятельности. При недостатке данных остановите расчёт. Балл и грейд не присваиваются.</td></tr>
-            <tr><td style="text-align:left">1. Показатели</td><td style="text-align:left">Выберите профиль и рассчитайте показатели. Для ROE, ATR и RTR используйте средние остатки. Если нет начального остатка или валюта баланса на начало нулевая либо не раскрыта, используйте конечный остаток.</td></tr>
-            <tr><td style="text-align:left">2. Нормализация</td><td style="text-align:left">Примените граничные условия. Для остальных значений рассчитайте N по профилю. Исключите пропуски без установленного правила. Граничные N = 0 и N = 1 остаются в расчёте.</td></tr>
-            <tr><td style="text-align:left">3. Веса</td><td style="text-align:left">Распределите вес пропусков пропорционально весам внутри категории. Вес полностью выпавшей категории распределите между оставшимися категориями. Сумма скорректированных весов равна 100%.</td></tr>
-            <tr><td style="text-align:left">4. Базовый балл</td><td style="text-align:left">Умножьте сумму произведений N и скорректированных весов на 100. Если капитал на конец периода (стр. 1300) ≤ 0, ограничьте базовый балл 39 баллами до расчёта Delta.</td></tr>
-            <tr><td style="text-align:left">5. База сравнения</td><td style="text-align:left">Возьмите ближайший более ранний загруженный год независимо от фильтра. Повторите шаги 0–4 в том же профиле. Для этой базы используйте конечные остатки без усреднения с ещё более ранним годом.</td></tr>
-            <tr><td style="text-align:left">6. Поправка Delta</td><td style="text-align:left">Умножьте разность текущей и предыдущей баз на 0.3. Ограничьте поправку диапазоном от −5 до +5 баллов. Если предыдущего периода нет или он не прошёл проверку, Delta = 0.</td></tr>
-            <tr><td style="text-align:left">7. Итог и грейд</td><td style="text-align:left">Прибавьте Delta к текущей базе и ограничьте результат диапазоном от 0 до 100. Определите грейд по нижней границе шкалы до округления. Повторно потолок 39 не применяется.</td></tr>
-        </tbody></table></div>
-        <p>Пример. При нулевом капитале взвешенная оценка 46 ограничивается до 39. Если предыдущая база равна 29, то Delta = 0.3 × (39 − 29) = +3. Итог равен 42 баллам, грейд D.</p>
-    </div>`;
-
-    // 7. Delta
-    html += `<div class="meth-section" id="m-delta">
-        <h3>7. Delta-корректировка</h3>
-        <div class="meth-formula">Delta = 0.3 × (Score<sub>base</sub>(t) − Score<sub>base</sub>(t−1)) &nbsp;|&nbsp; |Delta| ≤ 5<br><br><strong>FARM-Score<sub>final</sub> = Score<sub>base</sub> + Delta</strong> &nbsp;∈ [0; 100]</div>
-        <p>Здесь t−1 — ближайший более ранний загруженный год. При отсутствии пригодной базы Delta = 0. Круговая диаграмма — финальный балл; таблица — base.</p>
-    </div>`;
-
-    // 8. Scale
-    html += `<div class="meth-section" id="m-scale">
-        <h3>8. Шкала интерпретации</h3>
-        <div class="meth-table-wrap"><table class="meth-table"><thead><tr><th>Грейд</th><th>Баллы</th><th>Описание</th><th style="text-align:left">Рекомендации</th></tr></thead><tbody>`;
-    FARM_SCALE.forEach(s => {
-        html += `<tr><td><span class="meth-grade-badge" style="background:${s.bg};color:${s.color}">${s.grade}</span></td>
-            <td>${s.min}–${s.max}</td><td style="text-align:left">${s.label}. ${s.desc}</td>
-            <td style="text-align:left;font-size:11px;color:var(--text-muted)">${s.rec}</td></tr>`;
-    });
-    html += '</tbody></table></div></div>';
-
-    // 9. Boundary conditions
-    html += `<div class="meth-section" id="m-boundary">
-        <h3>9. Граничные условия и аномалии</h3>
-        <h4>Достаточность данных за период</h4>
-        <p>Перед расчётом проверьте два условия. В сценарии учитываются введённые значения строк.</p>
-        <p><strong>1. Валюта баланса.</strong> Используется стр. 1600. Только при её отсутствии складываются стр. 1100 и 1200. Если раскрыта одна из них, второе слагаемое принимается равным нулю. Если обе отсутствуют, используется стр. 1700. При нулевом результате перехода к следующему источнику нет. Если валюта баланса отсутствует или равна нулю, период не оценивается.</p>
-        <p><strong>2. Признаки деятельности.</strong> Достаточно одного ненулевого значения любого знака по строкам 2110, 2300, 2400 (ОФР) или 4100, 4200, 4300 (ОДДС). Если все шесть отсутствуют или равны нулю, период не оценивается.</p>
-        <p>При отказе от оценки балл, грейд и рекомендации за этот период не формируются.</p>
-        <h4>Граничные условия после проверки данных</h4>
-        <div class="meth-table-wrap"><table class="meth-table"><thead><tr><th style="min-width:220px">Условие</th><th style="text-align:left">Действие</th></tr></thead><tbody>
-            <tr><td>стр.1300 ≤ 0 (отрицат. СК)</td><td style="text-align:left">D/E: N=0, ROE: N=0. Балл ограничен потолком 39 (категория E)</td></tr>
-            <tr><td>D/E &lt; 0 (любая причина)</td><td style="text-align:left">N=0 (аномалия, не подлежит нормализации)</td></tr>
-            <tr><td>стр.2400 &lt; 0 и стр.1300 &lt; 0</td><td style="text-align:left">ROE: N=0 (ложноположительный «минус на минус»)</td></tr>
-            <tr><td>стр.2400 &lt; 0 (чистый убыток)</td><td style="text-align:left">ROS, ROE: отрицательные значения допустимы, нормализуются штатно (min сдвинут в отрицательную область)</td></tr>
-            <tr><td>стр.2200 &lt; 0 (убыток от продаж)</td><td style="text-align:left">EBIT margin: отрицательные значения допустимы, нормализуются штатно (min = −5%)</td></tr>
-            <tr><td>стр.2200 ≤ 0</td><td style="text-align:left">ICR: N=0 (прибыль от продаж не покрывает проценты)</td></tr>
-            <tr><td>стр.2110 = 0 (нулевая выручка)</td><td style="text-align:left">EBIT mg, ROS, ATR, RTR — пропуск, веса перераспред.</td></tr>
-            <tr><td>стр.2330 = 0 (нет %% расходов)</td><td style="text-align:left">ICR → N=1.0</td></tr>
-            <tr><td>CAPEX = 0</td><td style="text-align:left">OCF/CAPEX → N=1.0</td></tr>
-            <tr><td>ср.ДЗ (стр.1230) = 0</td><td style="text-align:left">RTR → N=1.0</td></tr>
-            <tr><td>стр.4100 &lt; 0 (отрицат. OCF)</td><td style="text-align:left">OCF/D → N=0, OCF/CAPEX → N=0</td></tr>
-            <tr><td>стр.1500 = 0 (нет КО)</td><td style="text-align:left">QR → N=1.0</td></tr>
-            <tr><td>Числитель и знаменатель &lt; 0</td><td style="text-align:left">N=0 (ложноположительный результат деления)</td></tr>
-        </tbody></table></div>
-    </div>`;
-
-    // 10. Recommendation system
-    html += `<div class="meth-section" id="m-recommendations">
-        <h3>10. Система рекомендаций</h3>
-        <p>Три уровня: рекомендации по граничным условиям, триггерные рекомендации по показателям и комбинированные паттерны.</p>
-        <h4>10.1. Рекомендации по граничным условиям</h4>
-        <p>Если показателю присвоено N=0 вследствие граничного условия (а не нормализации), он получает статус «граничный». Граничные показатели не участвуют в проверке паттернов, не активируют триггеры и не учитываются при подсчёте показателей в зоне риска. Вместо этого формируется специальная рекомендация с приоритетом «Критический».</p>
-        <div class="meth-table-wrap"><table class="meth-table"><thead><tr><th>Условие</th><th>Показатели</th><th style="text-align:left">Действие</th></tr></thead><tbody>
-            <tr><td>стр.1300 ≤ 0</td><td>D/E, ROE</td><td style="text-align:left">N=0 (граничное). Балл ≤ 39 (кат. E). Докапитализация, реструктуризация долга, оценка банкротства (ФЗ-127)</td></tr>
-            <tr><td>стр.2400 &lt; 0 и стр.1300 &lt; 0</td><td>ROE</td><td style="text-align:left">Ложноположительный ROE. Оценить темп нарастания убытков</td></tr>
-            <tr><td>стр.2110 = 0</td><td>EBIT mg, ROS, ATR, RTR</td><td style="text-align:left">Показатели не рассчитываются, веса перераспределяются</td></tr>
-        </tbody></table></div>
-        <h4>10.2. Триггерные рекомендации</h4>
-        <p>Пороги: <strong>зона внимания</strong> (N &lt; 0.50), <strong>зона риска</strong> (N &lt; 0.30), <strong>зона убытка</strong> (N &lt; 0.15, только для EBIT mg, ROS, ROE). Для ATR и RTR предусмотрено только «Внимание». QR, D/E, ICR, OCF/D и OCF/CX имеют зоны «Риск» и «Внимание».</p>
-        <p>Применяется первая подходящая зона в порядке «Убыток», «Риск», «Внимание». Внутри зоны рекомендации сортируются по убыванию скорректированного веса.</p>
-        <div class="meth-table-wrap"><table class="meth-table"><thead><tr><th>Показатель</th><th>Зона</th><th style="text-align:left">Диагноз</th></tr></thead><tbody>
-            <tr><td>QR</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">Ликвидные ОА недостаточны для покрытия КО</td></tr>
-            <tr><td>QR</td><td style="color:var(--danger)">N&lt;0.30</td><td style="text-align:left">Угроза кассового разрыва</td></tr>
-            <tr><td>D/E</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">Высокая долговая нагрузка</td></tr>
-            <tr><td>D/E</td><td style="color:var(--danger)">N&lt;0.30</td><td style="text-align:left">Критическая долговая нагрузка, риск нарушения ковенантов</td></tr>
-            <tr><td>ICR</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">Прибыль слабо покрывает процентные расходы</td></tr>
-            <tr><td>ICR</td><td style="color:var(--danger)">N&lt;0.30</td><td style="text-align:left">Прибыль едва покрывает проценты, любое ухудшение → дефолт</td></tr>
-            <tr><td>EBIT mg</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">Низкая операционная маржинальность</td></tr>
-            <tr><td>EBIT mg</td><td style="color:var(--danger)">N&lt;0.30</td><td style="text-align:left">Деятельность на грани убыточности</td></tr>
-            <tr><td>EBIT mg</td><td style="color:var(--danger);font-weight:700">N&lt;0.15</td><td style="text-align:left">Операционный убыток (стр.2200 &lt; 0). Каждый день работы увеличивает потери</td></tr>
-            <tr><td>ROS</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">Низкая чистая маржинальность</td></tr>
-            <tr><td>ROS</td><td style="color:var(--danger)">N&lt;0.30</td><td style="text-align:left">Чистая прибыль близка к нулю или отрицательна</td></tr>
-            <tr><td>ROS</td><td style="color:var(--danger);font-weight:700">N&lt;0.15</td><td style="text-align:left">Чистый убыток (стр.2400 &lt; 0). СК сокращается с каждым периодом</td></tr>
-            <tr><td>ROE</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">Недостаточная отдача на собственный капитал</td></tr>
-            <tr><td>ROE</td><td style="color:var(--danger)">N&lt;0.30</td><td style="text-align:left">ROE значительно ниже стоимости капитала, бизнес разрушает стоимость</td></tr>
-            <tr><td>ROE</td><td style="color:var(--danger);font-weight:700">N&lt;0.15</td><td style="text-align:left">ROE отрицательный при положительном СК. Эрозия собственного капитала</td></tr>
-            <tr><td>OCF/D</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">OCF покрывает менее половины оптимальной доли обязательств</td></tr>
-            <tr><td>OCF/D</td><td style="color:var(--danger)">N&lt;0.30</td><td style="text-align:left">OCF критически мал, высокий риск неспособности обслуживать долг</td></tr>
-            <tr><td>OCF/CX</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">OCF не покрывает инвестиции, CAPEX финансируется долгом</td></tr>
-            <tr><td>ATR</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">Активы генерируют недостаточно выручки</td></tr>
-            <tr><td>RTR</td><td style="color:var(--warning)">N&lt;0.50</td><td style="text-align:left">ДЗ оборачивается медленно, деньги заморожены</td></tr>
-        </tbody></table></div>
-        <h4>10.3. Комбинированные паттерны</h4>
-        <p>Должны выполняться все условия строки. По умолчанию требуется N &lt; 0.50, исключения указаны явно. Показатели с граничным N = 0 исключаются. П3 требует фактической ROS &gt; 0 и не активируется без ROS. Он заменяет только рекомендации по OCF/D и OCF/CX. Триггер ROS сохраняется, если его не заменил другой паттерн.</p>
-        <div class="meth-table-wrap"><table class="meth-table"><thead><tr><th>Паттерн</th><th>Условия активации</th><th style="text-align:left">Диагноз</th></tr></thead><tbody>
-            <tr><td style="font-weight:700">П1. Кассовый разрыв</td><td>QR + D/E + OCF/D</td><td style="text-align:left">Предбанкротная ситуация: нет ликвидности, высокий долг, слабый OCF</td></tr>
-            <tr><td style="font-weight:700">П2. Операц. неэффективность</td><td>EBIT mg + ROS + ATR</td><td style="text-align:left">Бизнес-модель не генерирует прибыль, активы не работают</td></tr>
-            <tr><td style="font-weight:700">П3. «Бумажная прибыль»</td><td>ROS &gt; 0, N(OCF/D) &lt; 0.50, N(OCF/CX) &lt; 0.50</td><td style="text-align:left">Прибыль есть, но денежный поток слабый</td></tr>
-            <tr><td style="font-weight:700">П4. Инвестиц. ловушка</td><td>OCF/CX + D/E + ATR</td><td style="text-align:left">Инвестиции за счёт долга без отдачи от новых активов</td></tr>
-            <tr><td style="font-weight:700">П5. Заморозка оборотного капитала</td><td>QR + RTR + OCF/D</td><td style="text-align:left">Деньги заморожены в ДЗ, ликвидность страдает</td></tr>
-            <tr><td style="font-weight:700">П6. Долговая спираль</td><td>D/E + ICR</td><td style="text-align:left">Долг высок + прибыль не покрывает проценты</td></tr>
-            <tr><td style="font-weight:700">П7. Цикличное падение маржи</td><td>EBIT mg + ROS + ROE (при OCF/D ≥ 0.50)</td><td style="text-align:left">Рентабельность упала, но кэш сохраняется</td></tr>
-            <tr><td style="font-weight:700">П8. Агрессивный рост</td><td>RTR + ROS + QR (при ATR ≥ 0.50)</td><td style="text-align:left">Выручка растёт за счёт отсрочек и заниженных цен</td></tr>
-        </tbody></table></div>
-        <h4>10.4. Приоритеты</h4>
-        <p>Выбирается первое подходящее правило сверху вниз. Подсчёт включает все неграничные показатели, в том числе ATR, RTR и показатели активных паттернов.</p>
-        <div class="meth-table-wrap"><table class="meth-table"><thead><tr><th>Приоритет</th><th>Условие</th><th style="text-align:left">Маркировка</th></tr></thead><tbody>
-            <tr><td style="color:var(--danger);font-weight:700">Критический</td><td>П1 или N &lt; 0.15 у EBIT mg / ROS / ROE (зона убытка) или граничная рекомендация</td><td style="text-align:left">Немедленное действие</td></tr>
-            <tr><td style="color:var(--warning);font-weight:700">Высокий</td><td>П2–П8 или N &lt; 0.30 у 2+ показ.</td><td style="text-align:left">План действий — 30 дней</td></tr>
-            <tr><td style="font-weight:700">Средний</td><td>N &lt; 0.50 хотя бы у одного показателя</td><td style="text-align:left">Квартальный план</td></tr>
-            <tr><td style="color:var(--text-muted)">Информационный</td><td>Остальные случаи</td><td style="text-align:left">Мониторинг при 0.50 ≤ N &lt; 0.70. При всех N ≥ 0.70 список пуст</td></tr>
-        </tbody></table></div>
-    </div>`;
-
-    // 11. Dashboard guide
-    // 11. Dashboard guide
+    // Справка по интерфейсу не входит в нумерацию PDF.
     html += `<div class="meth-section" id="m-dashboard">
-        <h3>11. Навигация по вкладкам</h3>
+        <h3>Навигация по вкладкам</h3>
         <p>Краткий путеводитель по вкладкам. Все расчёты опираются на одну модель FARM-Score и выбранный отраслевой профиль.</p>
 
         <h4>Вкладка «Отчётность»</h4>
@@ -9608,7 +9642,7 @@ function renderMethodology() {
 
         <h4>Вкладка «Рекомендации»</h4>
         <ul>
-            <li>Автоматические рекомендации по логике раздела 10: граничные условия, триггерные по показателям и паттерны.</li>
+            <li>Автоматические рекомендации по логике раздела 7: граничные условия, триггерные по показателям и паттерны.</li>
             <li>Карточки-счётчики сверху кликабельны — фильтруют список по типу.</li>
             <li>Расчёт ведётся по двум старшим выбранным периодам (база и Delta).</li>
         </ul>
