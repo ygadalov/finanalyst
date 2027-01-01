@@ -13,7 +13,7 @@ parser.add_argument('--pt-sans')
 args = parser.parse_args()
 reference = Path('docs/reference')
 patterns = Path('docs/pdf-layout/patterns.json')
-method = reference / 'FARM_Score_v3.9.pdf'
+method = Path('docs/pdf-templates') / 'FARM_Score_v3.9.pdf'
 
 
 def run(source, spec, output, *extra):

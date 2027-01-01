@@ -194,7 +194,8 @@ def main():
     parser.add_argument('--output', type=Path, default=ROOT / 'dist/pdf')
     parser.add_argument('--strict', action='store_true', help='reject any edited pages')
     args = parser.parse_args()
-    templates = sorted(REFERENCE.glob('*.pdf'))
+    templates = sorted((ROOT / 'docs/pdf-templates' / p.name) if p.name == 'FARM_Score_v3.9.pdf' else p
+                       for p in REFERENCE.glob('*.pdf'))
     if len(templates) != 3:
         parser.error('expected three reference PDFs')
     for template in templates:
