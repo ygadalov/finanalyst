@@ -142,7 +142,13 @@ export default function App() {
           )}
           <div className={`flex items-center gap-3 ${sidebarCollapsed ? 'lg:hidden' : ''}`}>
             <AdminLogo size={36} className="shrink-0" />
-            <div><div className="font-semibold tracking-tight">FinAnalyst Admin</div><div className="mt-0.5 text-xs text-[#a9ac9e]">База данных РСБУ</div></div>
+            <div className="flex flex-col items-start gap-[5px]">
+              <div className="text-[15px] font-extrabold uppercase leading-none tracking-[0.45px] text-[#f1f0e9]">FIN ANALYST</div>
+              <div className="flex items-center gap-[5px] whitespace-nowrap text-[9.5px] leading-3">
+                <span className="font-bold uppercase tracking-[1.1px] text-[#c5c7b2]">ADMIN</span>
+                <span className="text-[#a9ac9e]">· База данных</span>
+              </div>
+            </div>
           </div>
           {!sidebarCollapsed && (
             <button

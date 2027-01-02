@@ -22,7 +22,16 @@ export default function Login() {
   return (
     <main className="grid min-h-dvh bg-[#f5f4ef] lg:grid-cols-[minmax(320px,0.85fr)_minmax(500px,1.15fr)]">
       <section className="flex flex-col justify-between bg-[#171914] p-7 text-[#f4f3ed] sm:p-10">
-        <div className="flex items-center gap-3"><AdminLogo size={40} className="shrink-0" /><div><div className="font-semibold tracking-tight">FinAnalyst Admin</div><div className="mt-0.5 text-xs text-[#b7b9ac]">База данных РСБУ</div></div></div>
+        <div className="flex items-center gap-3">
+          <AdminLogo size={40} className="shrink-0" />
+          <div className="flex flex-col items-start gap-[5px]">
+            <div className="text-[15px] font-extrabold uppercase leading-none tracking-[0.45px] text-[#f4f3ed]">FIN ANALYST</div>
+            <div className="flex items-center gap-[5px] whitespace-nowrap text-[9.5px] leading-3">
+              <span className="font-bold uppercase tracking-[1.1px] text-[#c5c7b2]">ADMIN</span>
+              <span className="text-[#b7b9ac]">· База данных</span>
+            </div>
+          </div>
+        </div>
         <div className="py-14">
           <p className="mb-4 text-sm text-[#b7b9ac]">База данных бухгалтерской отчётности РСБУ</p>
           <h1 className="max-w-md text-4xl font-medium leading-[1.08] tracking-[-0.035em] sm:text-5xl">Данные, источник и каждая версия.</h1>
